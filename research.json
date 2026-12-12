@@ -1,0 +1,225 @@
+[
+  {
+    "id": "recipe-rag",
+    "venue": "Electronics",
+    "date": "2026-09-17",
+    "title": [
+      "Automatic and User-Centered Evaluation of an AI-Driven Korean Recipe RAG Chatbot: Alignment, Mismatch, and Actionability",
+      ""
+    ],
+    "status": [
+      "게재 · 제1저자",
+      "Published · First author"
+    ],
+    "authors": [
+      "SunJae Jeong, Youngjung Suh · 15(18), 4231",
+      ""
+    ],
+    "summary": [
+      "질문에 잘 맞는 레시피라도 사용자가 실제로 따라 할 수 있을까요? 요리 질문 60개에 대한 답변 180개를 자동 평가와 사용자 평가로 비교했습니다.",
+      "Does an answer that matches a recipe question actually help someone cook? We compared automated scores and user ratings for 180 answers to 60 questions."
+    ],
+    "background": [
+      "두부조림과 두부구이 중 무엇이 더 쉬운지 물었을 때, 두 요리를 정확히 설명해도 어떤 요리를 고를지 결정하기 어려울 수 있습니다. 이처럼 답변이 질문과 관련은 있지만 실제로 도움이 되지 않는 경우를 살펴봤습니다.",
+      "When someone asks whether braised or pan-fried tofu is easier to make, a description of both dishes can still leave them undecided. We looked for responses that were relevant but hard to use."
+    ],
+    "methods": [
+      "기본형, 검색을 개선한 버전, 답변 생성에 제약을 둔 버전으로 같은 질문에 답했습니다. RAGAS의 관련성·충실도 점수를 사용자 평가와 비교하고, 선택에 도움이 되는지, 조건을 지키는지, 정보가 충분한지도 살폈습니다.",
+      "We tested a baseline RAG system, a retrieval-enhanced variant and a prompt-constrained variant on the same questions. We compared RAGAS relevancy and faithfulness with user judgments and examined decision support, constraint satisfaction and information sufficiency."
+    ],
+    "results": [
+      "답변 관련성 점수가 있는 171건 중 6건(3.5%)에서 자동 평가와 사용자 판단이 아래 기준으로 엇갈렸습니다. 이 중 5건은 메뉴 추천이었습니다. 추천 답변을 평가할 때는 사용자가 요리를 선택하고 따라 할 수 있는지도 함께 확인할 필요가 있습니다.",
+      "Six of 171 answers with a valid relevancy score (3.5%) met the mismatch criterion below. Five were recommendations. This suggests checking whether a recommendation helps the user choose and carry out a recipe."
+    ],
+    "link": "https://doi.org/10.3390/electronics15184231",
+    "chart": {
+      "title": [
+        "질문 유형별 평가 불일치 비율",
+        "Mismatch rate by question type"
+      ],
+      "note": [
+        "출처 · Electronics 표 8. 관련성 점수가 0.40을 넘고 만족도·유용성·실행 가능성 중 하나 이상이 5점 만점에 2.5점 미만인 경우입니다. 괄호는 해당 건수와 전체 응답 수입니다. 자동 평가값이 없는 9건은 제외했습니다.",
+        "Source · Electronics, Table 8. Answer Relevancy above 0.40 and a score below 2.5/5 on satisfaction, usefulness or actionability. Counts show cases out of valid responses. Nine responses lacked an automatic score."
+      ],
+      "unit": "%",
+      "max": 6,
+      "digits": 1,
+      "series": [
+        [
+          "불일치 비율",
+          "Mismatch rate"
+        ]
+      ],
+      "rows": [
+        {
+          "label": [
+            "추천 (5/96)",
+            "Recommendations (5/96)"
+          ],
+          "values": [
+            5.2
+          ]
+        },
+        {
+          "label": [
+            "보관 (1/24)",
+            "Storage (1/24)"
+          ],
+          "values": [
+            4.2
+          ]
+        },
+        {
+          "label": [
+            "조리 절차 (0/30)",
+            "Procedure (0/30)"
+          ],
+          "values": [
+            0
+          ]
+        },
+        {
+          "label": [
+            "재료 대체 (0/12)",
+            "Substitution (0/12)"
+          ],
+          "values": [
+            0
+          ]
+        },
+        {
+          "label": [
+            "분량 (0/9)",
+            "Quantity (0/9)"
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bigcomp-2027",
+    "venue": "IEEE BigComp 2027",
+    "date": "",
+    "title": [
+      "Evaluating Pairwise Score Consistency for Korean Profanity Span Extraction under Obfuscation",
+      ""
+    ],
+    "status": [
+      "포스터 채택",
+      "Poster accepted"
+    ],
+    "authors": [
+      "",
+      ""
+    ],
+    "summary": [
+      "철자나 띄어쓰기를 바꿔 쓴 한국어 욕설도 모델이 문장 안에서 정확히 어디서 시작하고 끝나는지 찾을 수 있는지 연구했습니다.",
+      "We studied how accurately a model can locate the boundaries of Korean profanity when spelling or spacing changes."
+    ],
+    "background": [
+      "자음만 쓰거나 글자 사이에 기호를 넣으면 같은 표현이라도 모델의 예측이 달라질 수 있습니다. 원문과 변형문에서 같은 뜻을 가진 구간에 비슷한 점수를 주도록 학습시키면 검출이 더 정확해지는지 살펴봤습니다.",
+      "Initial consonants, spacing and inserted symbols can change the scores a detector assigns to the same expression. We tested whether encouraging similar scores on matching spans helps recover their exact boundaries."
+    ],
+    "methods": [
+      "문자 단위 언어 모델 CANINE-C와 GlobalPointer로 욕설의 시작과 끝을 찾았습니다. 기본 모델과 원문·변형문의 대응 구간에 비슷한 점수를 주도록 학습한 모델을 같은 데이터로 비교했습니다. 각 모델을 서로 다른 난수 시드로 세 번씩 학습한 뒤, 두 평가 집합에서 시작과 끝이 모두 일치할 때만 정답으로 인정했습니다.",
+      "We used CANINE-C and GlobalPointer to locate the start and end of each span. We compared a baseline with a model trained to assign similar scores to matching spans in original and altered text. Both used the same training data. We trained each model with three random seeds and evaluated exact boundary matches on two test sets."
+    ],
+    "results": [
+      "",
+      ""
+    ],
+    "link": ""
+  },
+  {
+    "id": "kcc-2026",
+    "venue": "KCC 2026",
+    "date": "2026-06-24",
+    "title": [
+      "한국어 레시피 챗봇에서 RAGAS와 사용자 평가의 불일치 분석",
+      "Analyzing the Mismatch Between RAGAS and User Evaluation in a Korean Recipe Chatbot"
+    ],
+    "status": [
+      "포스터 발표",
+      "Poster presented"
+    ],
+    "authors": [
+      "정선재, 서영정 · 한국컴퓨터종합학술대회",
+      "Sunjae Jeong, Youngjung Suh · Korea Computer Congress"
+    ],
+    "summary": [
+      "레시피 챗봇의 검색과 답변 생성 방식을 차례로 바꾸면서 자동 평가 점수와 사용자가 매긴 순위가 같은지 확인했습니다.",
+      "We tested whether automated scores and user ratings ranked three versions of a recipe chatbot in the same order."
+    ],
+    "background": [
+      "레시피에 근거해 답하는 능력이 좋아지면 사용자가 느끼는 정확성도 함께 높아질까요? 검색을 바꾼 경우와 답변 작성 규칙을 바꾼 경우를 나눠 비교했습니다.",
+      "When a chatbot relies more closely on retrieved recipes, do users also find its answers more accurate? We separated changes to retrieval from changes to generation rules."
+    ],
+    "methods": [
+      "기본형 V10, 검색을 개선한 V11, 여기에 답변 작성 규칙을 추가한 V12를 16명이 버전 이름을 모른 채 평가했습니다. 별도 실험에서는 고정된 37개 답변을 10명이 평가하고 RAGAS 점수와 만족도의 상관관계를 구했습니다.",
+      "Sixteen participants rated three anonymized versions. V10 was the baseline, V11 changed retrieval, and V12 added generation rules to V11. In a separate experiment, ten people evaluated 37 fixed answers so we could compare satisfaction with RAGAS scores."
+    ],
+    "results": [
+      "검색 근거에 대한 충실도는 V12가 0.9054로 가장 높았고, 사용자가 매긴 정확성과 관련성은 V11이 가장 높았습니다. 두 번째 실험에서 만족도와의 피어슨 상관계수는 답변 관련성 0.129, 충실도 0.026으로 모두 통계적으로 유의하지 않았습니다.",
+      "V12 had the highest faithfulness score (0.9054), while V11 led on user-rated accuracy and relevance. In the second experiment, neither answer relevancy (Pearson r = 0.129) nor faithfulness (r = 0.026) correlated significantly with satisfaction."
+    ],
+    "link": "",
+    "chart": {
+      "title": [
+        "버전별 사용자 평가",
+        "User ratings by version"
+      ],
+      "note": [
+        "출처 · KCC 2026 발표 논문 표 3. 블라인드 평가에 참여한 16명이 5점 척도로 매긴 평균입니다. 그래프는 0부터 5까지 표시합니다.",
+        "Source · KCC 2026, Table 3. Mean user ratings from the blind comparison with 16 participants, displayed on a 0–5 axis."
+      ],
+      "unit": "",
+      "max": 5,
+      "digits": 3,
+      "series": [
+        [
+          "관련성",
+          "Relevance"
+        ],
+        [
+          "정확성",
+          "Accuracy"
+        ]
+      ],
+      "rows": [
+        {
+          "label": [
+            "V10 · 기본형",
+            "V10 · Baseline"
+          ],
+          "values": [
+            3.786,
+            3.25
+          ]
+        },
+        {
+          "label": [
+            "V11 · 검색 개선",
+            "V11 · Retrieval"
+          ],
+          "values": [
+            3.909,
+            3.879
+          ]
+        },
+        {
+          "label": [
+            "V12 · 규칙 추가",
+            "V12 · Prompt rules"
+          ],
+          "values": [
+            3.469,
+            3.438
+          ]
+        }
+      ]
+    }
+  }
+]

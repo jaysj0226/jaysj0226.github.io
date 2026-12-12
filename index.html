@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SunJae Jeong · 정선재 — AI Developer</title>
-<meta name="description" content="정선재의 개발 포트폴리오. 레시피 검색 챗봇과 한국어 텍스트 필터, 사육장 관리 시스템 등 직접 참여한 프로젝트를 소개합니다.">
+<title>SunJae Jeong · 정선재 — AI Research &amp; Development</title>
+<meta name="description" content="국립공주대학교 컴퓨터공학과 정선재의 연구와 개발 기록. 한국어 자연어 처리, 검색 증강 생성 평가, 컴퓨터 비전 연구와 프로젝트를 소개합니다.">
 <meta name="theme-color" content="#99d9ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23243857' d='M3 2h10v2h2v9H1V4h2z'/%3E%3Cpath fill='%239be571' d='M4 3h8v2h2v7H2V5h2z'/%3E%3Cpath fill='%23243857' d='M4 6h2v3H4zm6 0h2v3h-2zM6 10h4v1H6z'/%3E%3C/svg%3E">
 <style>
@@ -177,7 +177,41 @@ dialog canvas{width:100%}
  .date{font-size:.875rem}
 }
 @media(max-width:370px){nav{gap:4px}.tools{gap:6px}.brand{gap:3px;font-size:1rem}.langs button{padding:3px}.ref{font-size:.88rem}}
+
+/* Research and education */
+#research{border-top:0;margin-top:0;padding-top:56px}
+#education,#projects{margin-top:64px;border-top:1px solid var(--border);padding-top:52px}
+.publications{padding:0;overflow:hidden}
+.publications article{position:relative;padding:28px clamp(24px,3vw,40px)}
+.publications .publication:hover,.publication:focus-within{background:color-mix(in srgb,var(--tone) 34%,var(--card))}
+.studyLink:after{content:'';position:absolute;inset:0}
+.paperIntro{min-width:0}
+.paperActions{display:flex;align-items:center;gap:19px;margin-top:12px;flex-wrap:wrap;font-weight:700;font-size:.93rem}
+.readMore{display:inline-flex;align-items:center;gap:8px;color:var(--blue)}
+.readMore::before{content:'+';font:700 16px/1 Arial;border:1.5px solid currentColor;border-radius:5px;width:16px;height:16px;text-align:center}
+.paperActions .original{position:relative}
+.notice{padding:24px;color:var(--muted)}
+#study{width:min(92%,825px);max-height:90dvh;scrollbar-width:thin}
+#studyBar{display:flex;position:sticky;top:0;justify-content:space-between;align-items:center;background:var(--card);border-bottom:1px solid var(--border);padding:10px clamp(20px,4vw,38px);z-index:1}
+#studyBar button{color:var(--blue);font-weight:650;font-size:.95rem;display:flex;gap:7px;align-items:center}
+#studyBar .icon{position:static;justify-content:center;background:var(--tone);color:var(--ink)}
+#studyText{padding:25px clamp(24px,4vw,38px) 35px}
+.school{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--rad);padding:26px 34px;background:var(--card);margin-top:26px}
+.school h3{font-size:1.25rem;letter-spacing:-.035em}
+.school p{color:var(--muted);margin-top:5px}
+.school a{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--border);padding:11px 22px;background:var(--tone);border-radius:12px;text-align:center}
+.school a:hover{border-color:var(--blue)}
+.school a b{font-size:1rem}
+.school small{color:var(--muted);letter-spacing:0;font-size:.86rem}
+.school svg{margin-right:7px}
+.school .status{margin-bottom:10px;margin-top:0}
+#educationTitle svg{width:39px;height:39px;stroke:none;shape-rendering:crispEdges}
+@media(max-width:1120px){#navLinks{gap:16px}nav{gap:18px}.langs{padding-left:16px}}
+@media(max-width:880px){#navLinks{gap:0}.langs{padding-left:0}nav{gap:10px}}
+@media(max-width:720px){#education,#projects{padding-top:39px;margin-top:40px}#research{padding-top:39px}.school{margin-top:20px;padding:22px;gap:18px}.school a{width:100%;flex-flow:row wrap;align-items:center;justify-content:space-between;padding:12px 15px}#educationTitle svg{width:32px;height:32px}.publications article{padding:22px 19px}.venue strong{font-size:1.04rem}.paperActions{gap:14px}#study{width:97%;max-height:94dvh}#studyText{padding:20px 17px 28px}#studyBar{padding:9px 16px}}
+@media(max-width:370px){nav{gap:4px}.actions .pill{padding:0 10px;gap:6px}}
 </style>
+<link rel="stylesheet" href="./research.css">
 </head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -186,6 +220,8 @@ dialog canvas{width:100%}
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 13.3a9 9 0 1 1-10-10 7.8 7.8 0 0 0 10 10Z"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
 <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6M9 16h5"/></symbol>
 <symbol id="menuIcon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
 <symbol id="more" viewBox="0 0 24 24"><path d="M4 12H20M12 4v16"/></symbol>
@@ -198,8 +234,9 @@ dialog canvas{width:100%}
 <nav aria-label="Menu">
 <button type="button" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true"><use href="#menuIcon"/></svg></button>
 <div id="navLinks">
-  <a href="#projects" data-en="Projects">프로젝트</a>
   <a href="#research" data-en="Research">연구</a>
+  <a href="#projects" data-en="Projects">프로젝트</a>
+  <a href="#education" data-en="Education">학력</a>
   <a href="#experience" data-en="Experience">경력</a>
   <a href="#awards" data-en="Awards">수상</a>
   <a href="#about" data-en="About">소개</a>
@@ -213,17 +250,28 @@ dialog canvas{width:100%}
 </header>
 <div class="wrap">
 <div class="intro">
-<div class="role">AI DEVELOPER</div>
+<div class="role">AI RESEARCH &amp; DEVELOPMENT</div>
 <h1>SunJae Jeong<span>.</span></h1>
-<p class="lead" data-en="I’m SunJae, an AI developer exploring &lt;br&gt;language, vision and connected devices.">안녕하세요, AI 개발자 정선재입니다. <br>자연어 처리와 컴퓨터 비전, IoT를 공부합니다.</p>
+<p class="lead" data-en="I study computer engineering at Kongju National University. &lt;br&gt;I work on Korean NLP, RAG evaluation and computer vision.">국립공주대학교 컴퓨터공학과 정선재입니다.<br>한국어 자연어 처리와 RAG 평가, 컴퓨터 비전을 연구합니다.</p>
 <div class="actions">
-<a class="pill primary" href="#projects"><svg aria-hidden="true"><use href="#folder"/></svg><span data-en="Projects">프로젝트 보기</span></a>
-<a class="pill" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Contact">연락하기</span></a>
+<a class="pill primary" href="#research"><svg aria-hidden="true"><use href="#paper"/></svg><span data-en="Research">연구 보기</span></a>
+<a class="pill" href="./SunJae-Jeong-CV.pdf" download="SunJae-Jeong-CV.pdf"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="CV (PDF)">CV 다운로드</span></a>
 </div>
 </div>
 </div>
 </div>
 <main class="wrap">
+<!-- 연구 내용은 admin.html에서 관리합니다. -->
+<section id="research" aria-labelledby="researchTitle">
+  <div class="row">
+    <h2 id="researchTitle"><canvas id="researchIcon" width="20" height="20" aria-hidden="true"></canvas>Research</h2>
+    <a class="ref" href="https://orcid.org/0009-0003-7148-8779" target="_blank" rel="noopener">
+      <span class="orcid" aria-hidden="true">iD</span>ORCID
+    </a>
+  </div>
+  <div class="publications"><p class="notice" data-en="Loading research…">연구 목록을 불러오는 중입니다.</p></div>
+</section>
+
 <section id="projects" aria-labelledby="projectTitle">
 <div class="row">
 <h2 id="projectTitle"><canvas id="folderIcon" width="20" height="20" aria-hidden="true"></canvas>Projects</h2>
@@ -235,51 +283,15 @@ dialog canvas{width:100%}
 </div></div>
 <div id="cards" class="grid"></div>
 </section>
-<!-- CV 편집 시작 | 한 항목은 <article>부터 </article>까지입니다.
-     영문은 data-en="..." 안에, 한국어는 태그 사이에 씁니다. -->
-<section id="research" aria-labelledby="researchTitle">
-  <div class="row">
-    <h2 id="researchTitle"><canvas id="researchIcon" width="20" height="20" aria-hidden="true"></canvas>Research</h2>
-    <a class="ref" href="https://orcid.org/0009-0003-7148-8779" target="_blank" rel="noopener">
-      <span class="orcid" aria-hidden="true">iD</span>ORCID
-    </a>
-  </div>
-  <div class="publications">
-    <article>
-      <div class="venue">
-        <strong>Electronics</strong>
-        <time datetime="2026-09-17">2026.09.17</time>
-        <span class="status" data-en="Published · First author">게재 · 제1저자</span>
-      </div>
-      <div>
-        <h3 lang="en"><a href="https://doi.org/10.3390/electronics15184231" target="_blank" rel="noopener">Automatic and User-Centered Evaluation of an AI-Driven Korean Recipe RAG Chatbot: Alignment, Mismatch, and Actionability</a></h3>
-        <p class="byline"><b>SunJae Jeong</b>, Youngjung Suh · 15(18), 4231</p>
-        <p data-en="I compared automated scores with user ratings for 180 answers to 60 cooking questions. High automated scores paired with low user ratings were most common on recipe recommendations.">요리 질문 60개에 대한 답변 180개를 놓고 자동 평가와 사용자 평가를 비교했습니다. 자동 평가 점수는 높지만 사용자가 낮은 점수를 준 사례는 주로 메뉴를 추천하는 질문에서 나왔습니다.</p>
-        <a class="ref" href="https://doi.org/10.3390/electronics15184231" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg><span data-en="Read paper">논문 원문</span></a>
-      </div>
-    </article>
-    <article>
-      <div class="venue">
-        <strong>IEEE BigComp 2027</strong>
-        <span class="status" data-en="Poster accepted">포스터 채택</span>
-      </div>
-      <div>
-        <h3 lang="en">Evaluating Pairwise Score Consistency for Korean Profanity Span Extraction under Obfuscation</h3>
-        <p data-en="I studied how to locate the exact span of a Korean profanity when the writer changes its spelling to disguise it.">철자를 바꾸거나 글자 사이에 문자를 끼워 넣어도 모델이 문장 속 욕설의 시작과 끝을 정확히 찾을 수 있는지 연구했습니다.</p>
-      </div>
-    </article>
-    <article>
-      <div class="venue">
-        <strong>KCC 2026</strong>
-        <time datetime="2026-06-24">2026.06.24</time>
-        <span class="status" data-en="Poster presented">포스터 발표</span>
-      </div>
-      <div>
-        <h3 data-en="Analyzing the Mismatch Between RAGAS and User Evaluation in a Korean Recipe Chatbot">한국어 레시피 챗봇에서 RAGAS와 사용자 평가의 불일치 분석</h3>
-        <p class="byline"><b data-en="Sunjae Jeong">정선재</b>, <span data-en="Youngjung Suh">서영정</span></p>
-        <p data-en="At the Korea Computer Congress, I presented examples of recipe chatbot answers that RAGAS and users rated differently.">레시피 챗봇의 답변을 두고 RAGAS와 사용자의 평가가 엇갈린 사례를 한국컴퓨터종합학술대회에서 발표했습니다.</p>
-      </div>
-    </article>
+<section id="education" aria-labelledby="educationTitle">
+  <h2 id="educationTitle"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#182843" d="M1 6h3V5h3V4h6v1h3v1h3v4h-1v5h-2v-4h-1v5h-3v1H7v-1H4v-6H1z"/><path fill="#6499ef" d="M3 7h3V6h2V5h4v1h3v1h2v1h-3v1h-3v1H8V9H6V8H3zM6 11h2v1h4v-1h1v4H6z"/><path fill="#f9cb5c" d="M9 7h3v1h3v1h2v4h-1v-3h-2V9h-3V8H9zM16 13h2v3h-2z"/></svg>Education</h2>
+  <div class="school">
+    <div>
+      <div class="status" data-en="Mar 2021 – Feb 2027 (expected)">2021.03 – 2027.02 졸업 예정</div>
+      <h3 data-en="Kongju National University · B.S. in Computer Engineering">국립공주대학교 컴퓨터공학과 · 학사과정</h3>
+      <p data-en="Undergraduate researcher, DATA-UX Lab · Advisor: Prof. Youngjung Suh">DATA-UX Lab 학부연구생 · 지도교수 서영정</p>
+    </div>
+    <a href="./SunJae-Jeong-CV.pdf" download="SunJae-Jeong-CV.pdf"><b><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV">CV 다운로드</span></b><small data-en="English PDF · 1 page">영문 PDF · 1쪽</small></a>
   </div>
 </section>
 
@@ -336,7 +348,7 @@ dialog canvas{width:100%}
     </div>
   </section>
 </div>
-<!-- CV 편집 끝 -->
+
 <section id="about" aria-labelledby="aboutTitle">
 <h2 id="aboutTitle"><canvas id="aboutIcon" width="20" height="20" aria-hidden="true"></canvas>About me</h2>
 <div class="bio">
@@ -355,6 +367,14 @@ dialog canvas{width:100%}
 <canvas id="fullArt" width="200" height="100" aria-hidden="true"></canvas>
 <div class="detail"><h2 id="projectName"></h2><div class="tags"></div><div id="details"></div><a class="primary pill" target="_blank" rel="noopener" id="source"><svg aria-hidden="true"><use href="#gh"/></svg><span data-en="View on GitHub">GitHub에서 보기</span></a></div>
 </dialog>
+<dialog id="study" aria-labelledby="paperName">
+  <div id="studyBar">
+    <button id="studyCopy"><svg aria-hidden="true"><use href="#copyIcon"/></svg><span data-en="Copy link">링크 복사</span></button>
+    <button class="icon" id="studyClose" aria-label="닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="studyText"></div>
+</dialog>
+<script src="./research.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -788,7 +808,7 @@ function language(lang){
  $('#theme').setAttribute('aria-label',english?'Night mode':'야간 모드');
  menuButton.setAttribute('aria-label',english?'Menu':'메뉴');
  $('#closeBtn').setAttribute('aria-label',english?'Close':'닫기');
- list()
+ list();refreshStudies()
 }
 $$('[data-lang]').forEach(el=>el.onclick=()=>{language(el.dataset.lang);remember('lang',el.dataset.lang);landscape()});
 function theme(isNight){
@@ -802,6 +822,77 @@ let resizing;
 window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(landscape,120)});
 document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(animation):landscape());
 reduce.addEventListener?.('change',landscape);
+// Article links work on first load and with the browser's Back button.
+let catalogue, currentPaper;
+const studies=$('#study'), publications=$('.publications');
+function showPaper(){
+ if(!catalogue)return;
+ const hash=location.hash;
+ const selectedPaper=catalogue.find(p=>hash==='#paper/'+p.id);
+ if(!selectedPaper){
+  if(studies.open)studies.close();
+  if(hash.startsWith('#paper/')){
+    history.replaceState(null,'','#research');
+    $('#research').scrollIntoView({behavior:'instant'});
+  }
+  return;
+ }
+ currentPaper=selectedPaper;
+ const text=Papers.body(currentPaper,english);
+ text.querySelector('h2').id='paperName';
+ $('#studyText').replaceChildren(text);
+ $('#studyCopy span').textContent=english?'Copy link':'링크 복사';
+ if(!studies.open)studies.showModal();
+ studies.scrollTop=0;
+}
+function closePaper(){
+ if(history.state?.fromResearch){history.back();return}
+ history.replaceState(null,'','#research');
+ studies.close();$('#research').scrollIntoView({behavior:'instant'});
+}
+function refreshStudies(){
+ if(catalogue)Papers.render(publications,catalogue,english);
+ $('#studyClose').setAttribute('aria-label',english?'Close':'닫기');
+ showPaper();
+}
+publications.addEventListener('click',ev=>{
+ const link=ev.target.closest('.studyLink');
+ if(!link||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+ ev.preventDefault();
+ history.pushState({fromResearch:true},'',link.hash);
+ showPaper();
+});
+studies.addEventListener('cancel',ev=>{ev.preventDefault();closePaper()});
+$('#studyClose').onclick=closePaper;
+studies.onclick=ev=>{
+ if(ev.target!==studies)return;
+ const r=studies.getBoundingClientRect();
+ if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closePaper();
+};
+window.addEventListener('hashchange',showPaper);
+let copyTimer;
+$('#studyCopy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(location.href);
+  $('#studyCopy span').textContent=english?'Copied':'복사했어요';
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(()=>{$('#studyCopy span').textContent=english?'Copy link':'링크 복사'},1900);
+ }catch{window.prompt(english?'Copy this link':'이 링크를 복사하세요',location.href)}
+};
+async function loadPapers(){
+ try{
+  catalogue=await Papers.load();
+  refreshStudies();
+  if(['#projects','#education','#experience','#awards','#about','#contact'].includes(location.hash)){
+   document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
+  }
+ }catch{
+  const retry=document.createElement('button');
+  retry.className='notice';retry.textContent=english?'Reload research':'연구 목록 다시 불러오기';retry.onclick=loadPapers;
+  publications.replaceChildren(retry);
+ }
+}
+loadPapers();
 icons();language(restore('lang')==='en'?'en':'ko');theme(restore('theme')==='night');
 </script>
 </body>
