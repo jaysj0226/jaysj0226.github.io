@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Project checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate publications, scripts and public assets
+        run: |
+          node --check research.js
+          node <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const vm = require('node:vm');
+          const { URL } = require('node:url');
+          const read = path => fs.readFileSync(path, 'utf8');
+          const valid = vm.runInNewContext(read('research.js') + '\nPapers.valid', { URL });
+          assert.ok(valid(JSON.parse(read('research.json'))), 'Invalid research data');
+
+          const html = read('index.html');
+          const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+          assert.ok(scripts.length, 'Missing inline scripts');
+          for (const [, script] of scripts) new vm.Script(script);
+          for (const path of ['research.js', 'research.css', 'SunJae-Jeong-CV.pdf']) {
+            assert.ok(html.includes(path) && fs.statSync(path).size > 0, path);
+          }
+          for (const path of ['admin', 'admin.html']) {
+            assert.ok(!fs.existsSync(path), 'Keep the editor out of GitHub Pages');
+          }
+          NODE
