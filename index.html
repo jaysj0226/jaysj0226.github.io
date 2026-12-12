@@ -111,6 +111,72 @@ dialog canvas{width:100%}
 @media(max-width:570px){.grid{grid-template-columns:1fr;gap:24px}.info{padding:20px 21px 23px}.info p{margin:8px 0 16px}.filters{margin-left:-3px}.detail{padding:22px}.filters button{padding:7px 12px}}
 @media(max-width:370px){.lead{font-size:.93rem}.lead br{display:initial}.filters button{padding:6px 9px}.pill{padding:0 13px}.detail{padding:18px}.langs{gap:2px}.contact{font-size:.88rem}h1{font-size:11.4vw}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+/* Navigation and CV */
+#navLinks{display:flex;align-items:center;gap:clamp(17px,2.2vw,34px)}
+#menuBtn{display:none}
+#research,.history{border-top:1px solid var(--border);margin-top:72px}
+#research{padding-top:54px}
+.ref{display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-size:.94rem;font-weight:700;letter-spacing:-.02em}
+.ref:hover,.publications h3 a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+.orcid{display:grid;place-items:center;width:21px;height:21px;background:#acd740;color:#142d29;font:700 .78rem Arial;border-radius:50%}
+.publications{margin-top:28px;background:var(--card);border-radius:var(--rad);border:1px solid var(--border);padding:0 clamp(22px,3vw,42px)}
+.publications article{display:grid;grid-template-columns:minmax(185px,21%) minmax(0,1fr);gap:24px;padding:30px 0}
+.publications article+article{border-top:1px solid var(--border)}
+.venue{display:flex;align-items:flex-start;flex-direction:column;gap:5px}
+.venue strong{font-size:1.075rem;letter-spacing:-.025em}
+.venue time,.timeline time,.date{font-size:.9rem;color:var(--muted);letter-spacing:0;font-variant-numeric:tabular-nums}
+.status{margin-top:5px;display:inline-flex;padding:3px 10px;color:var(--blue);background:var(--tone);font-size:.88rem;font-weight:650;border-radius:6px}
+.history h3,.publications h3{font-size:1.26rem;line-height:1.4;letter-spacing:-.033em;text-wrap:pretty}
+.publications h3[lang=en]{letter-spacing:-.022em}
+.history p,.publications p{color:var(--muted);line-height:1.75;margin-top:8px;text-wrap:pretty}
+.publications .ref{margin-top:12px}
+.publications .byline{margin-top:6px;font-size:.94rem}
+.byline b{color:var(--ink)}
+.history{display:grid;grid-template-columns:1.07fr 1fr;gap:8%}
+.history section{padding-top:54px;min-width:0}
+.timeline{margin-top:32px;padding-left:9px}
+.timeline article{position:relative;padding:0 0 30px 26px}
+.timeline article:last-child{padding-bottom:0}
+.timeline article:not(:last-child)::before{content:'';position:absolute;left:0;top:12px;bottom:-12px;width:2px;background:var(--border)}
+.timeline article::after{content:'';position:absolute;left:-5px;top:6px;background:#ac9af9;width:8px;height:8px;border:2px solid var(--ink);box-shadow:0 0 0 4px var(--paper)}
+#awards .timeline article::after{background:#ffcd61}
+.timeline h3{margin-top:5px;font-size:1.19rem}
+.timeline p{margin-top:6px}
+@media(max-width:980px){
+ nav{gap:16px}
+ #navLinks{gap:16px}
+ .langs{padding-left:14px}
+ .history{gap:5%}
+}
+@media(max-width:880px){
+ #menuBtn{display:grid;width:36px;height:36px;place-items:center;border-radius:50%}
+ #menuBtn:hover,#menuBtn[aria-expanded=true]{background:var(--glass)}
+ #menuBtn svg{width:23px;height:23px}
+ #navLinks{position:absolute;top:calc(100% - 6px);right:0;display:none;min-width:min(240px,100%);background:var(--card);border:1px solid var(--border);border-radius:15px;box-shadow:0 10px 26px #121f4124;padding:8px;max-height:calc(100dvh - 85px);overflow-y:auto}
+ #menuBtn[aria-expanded=true]+#navLinks{display:grid;gap:0}
+ #navLinks a{border-radius:9px;padding:11px 16px}
+ #navLinks a:hover,#navLinks a:focus-visible{background:var(--tone);text-decoration:none;outline-offset:-2px}
+ .tools{order:-1}
+ nav{gap:10px}
+ .langs{border:0;padding:0}
+ .publications article{display:block}
+ .venue{gap:6px 13px;flex-direction:row;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+ .status{margin-top:0}
+ .history{display:block;border:0;margin:0}
+ #research,.history section{border-top:1px solid var(--border);padding-top:40px;margin-top:44px}
+ .timeline{margin-top:24px}
+}
+@media(max-width:570px){
+ .publications{padding:0 18px;margin-top:20px}
+ .publications article{padding:23px 0}
+ .publications h3{font-size:1.12rem;line-height:1.45}
+ .venue{gap:7px 10px}
+ .venue strong{font-size:1rem}
+ .timeline article{padding-left:21px;padding-bottom:26px}
+ .timeline h3{font-size:1.13rem}
+ .date{font-size:.875rem}
+}
+@media(max-width:370px){nav{gap:4px}.tools{gap:6px}.brand{gap:3px;font-size:1rem}.langs button{padding:3px}.ref{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -120,6 +186,8 @@ dialog canvas{width:100%}
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 13.3a9 9 0 1 1-10-10 7.8 7.8 0 0 0 10 10Z"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6M9 16h5"/></symbol>
+<symbol id="menuIcon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
 <symbol id="more" viewBox="0 0 24 24"><path d="M4 12H20M12 4v16"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 </svg>
@@ -128,7 +196,15 @@ dialog canvas{width:100%}
 <header class="wrap">
 <a class="brand" href="#home"><canvas id="logo" aria-hidden="true" width="22" height="22"></canvas>jaysj0226</a>
 <nav aria-label="Menu">
-<a href="#projects" data-en="Projects">프로젝트</a><a href="#about" data-en="About">소개</a><a href="https://github.com/jaysj0226" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#gh"/></svg></a>
+<button type="button" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true"><use href="#menuIcon"/></svg></button>
+<div id="navLinks">
+  <a href="#projects" data-en="Projects">프로젝트</a>
+  <a href="#research" data-en="Research">연구</a>
+  <a href="#experience" data-en="Experience">경력</a>
+  <a href="#awards" data-en="Awards">수상</a>
+  <a href="#about" data-en="About">소개</a>
+  <a href="https://github.com/jaysj0226" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#gh"/></svg></a>
+</div>
 <div class="tools">
 <div class="langs"><button lang="ko" data-lang="ko" aria-label="한국어" aria-pressed="true">KO</button><span>/</span><button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 <button id="theme" aria-label="야간 모드" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg></button>
@@ -159,6 +235,108 @@ dialog canvas{width:100%}
 </div></div>
 <div id="cards" class="grid"></div>
 </section>
+<!-- CV 편집 시작 | 한 항목은 <article>부터 </article>까지입니다.
+     영문은 data-en="..." 안에, 한국어는 태그 사이에 씁니다. -->
+<section id="research" aria-labelledby="researchTitle">
+  <div class="row">
+    <h2 id="researchTitle"><canvas id="researchIcon" width="20" height="20" aria-hidden="true"></canvas>Research</h2>
+    <a class="ref" href="https://orcid.org/0009-0003-7148-8779" target="_blank" rel="noopener">
+      <span class="orcid" aria-hidden="true">iD</span>ORCID
+    </a>
+  </div>
+  <div class="publications">
+    <article>
+      <div class="venue">
+        <strong>Electronics</strong>
+        <time datetime="2026-09-17">2026.09.17</time>
+        <span class="status" data-en="Published · First author">게재 · 제1저자</span>
+      </div>
+      <div>
+        <h3 lang="en"><a href="https://doi.org/10.3390/electronics15184231" target="_blank" rel="noopener">Automatic and User-Centered Evaluation of an AI-Driven Korean Recipe RAG Chatbot: Alignment, Mismatch, and Actionability</a></h3>
+        <p class="byline"><b>SunJae Jeong</b>, Youngjung Suh · 15(18), 4231</p>
+        <p data-en="I compared automated scores with user ratings for 180 answers to 60 cooking questions. High automated scores paired with low user ratings were most common on recipe recommendations.">요리 질문 60개에 대한 답변 180개를 놓고 자동 평가와 사용자 평가를 비교했습니다. 자동 평가 점수는 높지만 사용자가 낮은 점수를 준 사례는 주로 메뉴를 추천하는 질문에서 나왔습니다.</p>
+        <a class="ref" href="https://doi.org/10.3390/electronics15184231" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg><span data-en="Read paper">논문 원문</span></a>
+      </div>
+    </article>
+    <article>
+      <div class="venue">
+        <strong>IEEE BigComp 2027</strong>
+        <span class="status" data-en="Poster accepted">포스터 채택</span>
+      </div>
+      <div>
+        <h3 lang="en">Evaluating Pairwise Score Consistency for Korean Profanity Span Extraction under Obfuscation</h3>
+        <p data-en="I studied how to locate the exact span of a Korean profanity when the writer changes its spelling to disguise it.">철자를 바꾸거나 글자 사이에 문자를 끼워 넣어도 모델이 문장 속 욕설의 시작과 끝을 정확히 찾을 수 있는지 연구했습니다.</p>
+      </div>
+    </article>
+    <article>
+      <div class="venue">
+        <strong>KCC 2026</strong>
+        <time datetime="2026-06-24">2026.06.24</time>
+        <span class="status" data-en="Poster presented">포스터 발표</span>
+      </div>
+      <div>
+        <h3 data-en="Analyzing the Mismatch Between RAGAS and User Evaluation in a Korean Recipe Chatbot">한국어 레시피 챗봇에서 RAGAS와 사용자 평가의 불일치 분석</h3>
+        <p class="byline"><b data-en="Sunjae Jeong">정선재</b>, <span data-en="Youngjung Suh">서영정</span></p>
+        <p data-en="At the Korea Computer Congress, I presented examples of recipe chatbot answers that RAGAS and users rated differently.">레시피 챗봇의 답변을 두고 RAGAS와 사용자의 평가가 엇갈린 사례를 한국컴퓨터종합학술대회에서 발표했습니다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="history">
+  <section id="experience" aria-labelledby="experienceTitle">
+    <h2 id="experienceTitle"><canvas id="experienceIcon" width="20" height="20" aria-hidden="true"></canvas>Experience</h2>
+    <div class="timeline">
+      <article>
+        <div class="date">2026.07 – 2026.08</div>
+        <h3 data-en="Ymatics · AI Research Intern">와이매틱스 · AI 연구개발 인턴</h3>
+        <p data-en="I trained a KcELECTRA model on Korean emergency calls and reviewed the incident types it confused. I also investigated why camera registration failed in COLMAP and why tracked objects changed IDs across frames.">긴급신고 대화로 KcELECTRA를 학습시키고 모델이 자주 혼동하는 사건 유형을 살폈습니다. 실내 영상에서는 COLMAP이 카메라 위치를 추정하지 못하는 장면과 같은 물체의 추적 ID가 바뀌는 원인을 분석했습니다.</p>
+      </article>
+      <article>
+        <div class="date">2025.04 – 2025.11 · 2026.03 – 2026.09</div>
+        <h3 data-en="DATA-UX Lab · Undergraduate Researcher">국립공주대학교 DATA-UX Lab · 학부연구생</h3>
+        <p data-en="For a Korean recipe chatbot, I combined keyword and vector search, reranked the results and served answers through FastAPI. I then compared automated scores with user feedback.">레시피 챗봇에 키워드 검색과 벡터 검색을 함께 적용했습니다. 검색 결과의 순위를 다시 매기고 FastAPI로 답변을 제공한 뒤, 사용자의 평가와 자동 평가 결과를 비교했습니다.</p>
+      </article>
+      <article>
+        <div class="date">2022.09 – 2022.12</div>
+        <h3 data-en="Kongju National University · Infrared vision">국립공주대학교 · 적외선 영상 연구</h3>
+        <p data-en="I helped develop Python code to detect heat signatures in infrared images from a patrol drone.">순찰 드론의 적외선 카메라 영상에서 열원을 찾는 알고리즘을 Python으로 구현하는 작업에 참여했습니다.</p>
+      </article>
+      <article>
+        <div class="date">2022.01 – 2022.06</div>
+        <h3 data-en="Kongju National University · Vehicular networks">국립공주대학교 · 차량 통신 연구</h3>
+        <p data-en="I used C++ and the ns-3 simulator to evaluate how emergency messages spread across a vehicular ad hoc network.">C++과 ns-3 시뮬레이터로 차량 간 네트워크에서 긴급 메시지가 전파되는 방식을 평가했습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="awards" aria-labelledby="awardsTitle">
+    <h2 id="awardsTitle"><canvas id="awardsIcon" width="20" height="20" aria-hidden="true"></canvas>Awards</h2>
+    <div class="timeline">
+      <article>
+        <time datetime="2026-07-03">2026.07.03</time>
+        <h3 data-en="KDCS Undergraduate Paper Competition · Bronze">한국디지털콘텐츠학회 대학생 논문경진대회 동상</h3>
+        <p data-en="I coauthored a study on how US sector ETFs responded to geopolitical shocks, using vector autoregression and regression analysis.">지정학적 충격에 미국 업종별 ETF가 어떻게 반응하는지 분석한 공동 논문으로 수상했습니다. 벡터자기회귀 모형과 회귀분석을 맡았습니다.</p>
+      </article>
+      <article>
+        <time datetime="2026-06">2026.06</time>
+        <h3 data-en="ILRC Logistics Robot Competition · Excellence Award">ILRC 물류로봇경진대회 우수상</h3>
+        <p data-en="Our team received the Daegu TechnoPark President’s Award. I implemented cargo color recognition and the sequence for unloading and moving cargo.">로봇이 화물의 색상을 확인하고 순서대로 하역·이송하도록 제어하는 부분을 구현했습니다. 팀으로 대구테크노파크원장상을 받았습니다.</p>
+      </article>
+      <article>
+        <time datetime="2026-06">2026.06</time>
+        <h3 data-en="Kongju National University · Capstone Excellence Award">국립공주대학교 캡스톤디자인 우수상</h3>
+        <p data-en="Our team won for Cheongmaru. I worked on the models that classify Korean profanity and locate it within a sentence.">청마루 팀에서 한국어 욕설을 분류하고 문장 안에서 해당 표현의 위치를 찾는 모델을 개발했습니다.</p>
+      </article>
+      <article>
+        <div class="date">2023.02 · 2025.08 · 2026.02</div>
+        <h3 data-en="Academic Excellence Scholarship">성적우수장학금</h3>
+        <p data-en="Kongju National University · Three awards">국립공주대학교에서 세 차례 받았습니다.</p>
+      </article>
+    </div>
+  </section>
+</div>
+<!-- CV 편집 끝 -->
 <section id="about" aria-labelledby="aboutTitle">
 <h2 id="aboutTitle"><canvas id="aboutIcon" width="20" height="20" aria-hidden="true"></canvas>About me</h2>
 <div class="bio">
@@ -224,7 +402,28 @@ function icons(){
  stamp('#aee5ff',[[4,9,13,1],[3,10,1,3]]);stamp('#4986cc',[[3,16,13,1],[16,13,1,3]]);
  ({r,e,p}=art($('#aboutIcon')));
  p(D,[1,7,4,3,8,3,10,5,12,3,16,3,19,7,18,11,10,19,2,11]);
- p('#ff856e',[3,7,5,5,8,5,10,7,12,5,15,5,17,7,16,11,10,17,4,11]);r(5,6,3,1,W);r(4,7,1,2,W)
+ p('#ff856e',[3,7,5,5,8,5,10,7,12,5,15,5,17,7,16,11,10,17,4,11]);r(5,6,3,1,W);r(4,7,1,2,W);
+ // Research flask
+ ({r,e,p}=art($('#researchIcon')));
+ stamp(D,[[6,1,8,2],[7,3,6,5],[6,7,8,3],[5,9,10,3],[4,11,12,2],[3,12,14,3],[2,14,16,4],[3,17,14,2]]);
+ stamp('#c4f5ff',[[9,3,2,6],[8,8,4,2],[7,10,6,2],[6,11,8,2]]);
+ stamp('#39b69a',[[5,12,10,2],[4,14,12,3]]);
+ stamp('#77f8bc',[[6,11,3,2],[5,13,6,1],[4,14,3,2],[7,16,8,1]]);
+ stamp(W,[[7,12,2,1],[12,14,2,2]]);
+ stamp('#33b69b',[[3,5,2,2],[15,7,2,2]]);
+ // Experience briefcase
+ ({r,e,p}=art($('#experienceIcon')));
+ stamp(D,[[6,2,8,2],[5,3,2,3],[13,3,2,3],[2,5,16,13],[1,6,18,11]]);
+ stamp('#9277da',[[3,7,14,9],[2,7,16,3]]);
+ stamp('#c9adff',[[3,6,14,3],[4,13,1,3],[14,13,1,3]]);
+ stamp(D,[[2,10,16,2],[8,9,4,5]]);
+ stamp('#ffdc79',[[9,10,2,3]]);r(4,7,5,1,W);
+ // Awards cup
+ ({r,e,p}=art($('#awardsIcon')));
+ stamp(D,[[4,2,12,8],[1,4,18,4],[2,7,16,2],[3,8,14,2],[5,9,10,2],[6,11,8,1],[8,12,4,4],[6,15,8,2],[5,16,10,3]]);
+ stamp('#f69d43',[[2,5,2,2],[16,5,2,2],[3,7,2,1],[15,7,2,1],[6,4,8,6],[7,10,6,1],[9,11,2,5]]);
+ stamp('#ffcf54',[[5,3,10,2],[6,5,6,4],[7,8,4,2],[9,12,1,3],[7,16,6,1]]);
+ stamp('#fff7ad',[[6,3,7,1],[7,5,2,3]]);
 }
 // Sidekick. The headphones sit behind the near eye and in front of the headband.
 function buddy(blink){
@@ -569,11 +768,25 @@ $$('[data-filter]').forEach(b=>b.onclick=()=>{
 });
 function remember(key,value){try{localStorage.setItem('sunjae-'+key,value)}catch{}}
 function restore(key){try{return localStorage.getItem('sunjae-'+key)}catch{}}
+const menuButton=$('#menuBtn');
+function setMenu(open){
+ menuButton.setAttribute('aria-expanded',String(open));
+ $('#menuBtn use').setAttribute('href',open?'#close':'#menuIcon')
+}
+menuButton.onclick=()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true');
+$('#navLinks').onclick=()=>setMenu(false);
+document.addEventListener('click',ev=>{if(!ev.target.closest('nav'))setMenu(false)});
+document.addEventListener('focusin',ev=>{if(!ev.target.closest('nav'))setMenu(false)});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){setMenu(false);menuButton.focus()}
+});
+matchMedia('(max-width:880px)').addEventListener?.('change',()=>setMenu(false));
 function language(lang){
  english=lang==='en';document.documentElement.lang=lang;
  $$('[data-en]').forEach(el=>{el.dataset.ko??=el.innerHTML;el.innerHTML=english?el.dataset.en:el.dataset.ko});
  $$('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',lang===el.dataset.lang));
  $('#theme').setAttribute('aria-label',english?'Night mode':'야간 모드');
+ menuButton.setAttribute('aria-label',english?'Menu':'메뉴');
  $('#closeBtn').setAttribute('aria-label',english?'Close':'닫기');
  list()
 }
