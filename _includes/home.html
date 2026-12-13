@@ -1,0 +1,33 @@
+<div class="hero" id="home">
+  <canvas id="land" aria-hidden="true"></canvas>
+  <header class="wrap">
+    <a class="brand" href="#home"><canvas id="logo" aria-hidden="true" width="22" height="22"></canvas>jaysj0226</a>
+    <nav aria-label="Menu">
+      <button type="button" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true"><use href="#menuIcon"/></svg></button>
+      <div id="navLinks">
+        <a href="#research" data-en="Research">연구</a>
+        <a href="#projects" data-en="Projects">프로젝트</a>
+        <a href="#education" data-en="Education">학력</a>
+        <a href="#experience" data-en="Experience">경력</a>
+        <a href="#awards" data-en="Awards">수상</a>
+        <a href="#about" data-en="About">소개</a>
+        <a href="https://github.com/jaysj0226" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#gh"/></svg></a>
+      </div>
+      <div class="tools">
+        <div class="langs"><button lang="ko" data-lang="ko" aria-label="한국어" aria-pressed="true">KO</button><span>/</span><button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+        <button id="theme" aria-label="야간 모드" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap">
+    <div class="intro">
+      <div class="role">{{ site.data.profile.role | escape }}</div>
+      <h1>{{ site.data.profile.name | escape }}<span>.</span></h1>
+      <p class="lead">{% for line in site.data.profile.intro %}<span data-en="{{ line.en | escape }}">{{ line.ko | escape }}</span>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+      <div class="actions">
+        <a class="pill primary" href="#research"><svg aria-hidden="true"><use href="#paper"/></svg><span data-en="Research">연구 보기</span></a>
+        <a class="pill" href="./SunJae-Jeong-CV.pdf" download="SunJae-Jeong-CV.pdf"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="CV (PDF)">CV 다운로드</span></a>
+      </div>
+    </div>
+  </div>
+</div>

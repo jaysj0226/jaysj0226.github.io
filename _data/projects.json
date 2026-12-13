@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Recipe Chatbot",
+    "repo": "Recipe-Chatbot",
+    "category": [
+      "ai"
+    ],
+    "stack": [
+      "Python",
+      "RAG",
+      "ChromaDB"
+    ],
+    "summary": {
+      "ko": "재료를 입력하면 레시피를 찾고, 보관법이나 대체 재료에 대한 질문에도 답하는 챗봇입니다.",
+      "en": "A Korean cooking assistant for recipes, storage tips and ingredient substitutions."
+    },
+    "details": [
+      {
+        "ko": "“계란으로 뭘 만들까?”와 “계란 대신 뭘 넣지?”에는 같은 단어가 들어 있지만 원하는 답은 다릅니다. 먼저 질문의 의도를 분류하고, 검색에 적합한 문장으로 바꿉니다.",
+        "en": "“What can I make with eggs?” and “What can I use instead of eggs?” share a keyword but need different answers. The router classifies intent and rewrites each question for retrieval."
+      },
+      {
+        "ko": "ChromaDB에서 관련 문서를 검색하고 중복 결과를 제거한 뒤, 질문 유형에 따라 답변에 필요한 맥락을 구성합니다.",
+        "en": "The system searches ChromaDB, removes duplicate results and supplies the model with context suited to the question."
+      }
+    ]
+  },
+  {
+    "name": "EasyRep",
+    "repo": "EasyRep",
+    "category": [
+      "iot"
+    ],
+    "stack": [
+      "Python",
+      "IoT",
+      "Sensors"
+    ],
+    "summary": {
+      "ko": "여러 사육장의 온습도를 살피고 센서 이상과 장치 제어 기록을 확인하는 관리 시스템입니다.",
+      "en": "An enclosure monitoring system for temperature, humidity, sensor issues and device history."
+    },
+    "details": [
+      {
+        "ko": "팀으로 진행한 스마트 사육장 프로젝트입니다. 제가 따로 만든 관리 포털에서는 매장별로 사육장을 전환해 센서 상태와 최근 제어 기록을 확인할 수 있습니다.",
+        "en": "EasyRep is a team project. I built a separate management portal for switching between stores and reviewing readings and control logs for each enclosure."
+      },
+      {
+        "ko": "센서값이 제대로 들어오지 않은 사육장만 모아 볼 수 있습니다. 모의 매장 데이터로 센서 단선이나 기록 누락이 화면에 어떻게 표시되는지도 확인할 수 있습니다.",
+        "en": "The portal filters enclosures with missing or delayed readings. Demo stores illustrate disconnected sensors and missing records."
+      }
+    ]
+  },
+  {
+    "name": "Text Filter",
+    "repo": "capstone-design",
+    "category": [
+      "ai",
+      "mobile"
+    ],
+    "stack": [
+      "NLP",
+      "Android",
+      "Chrome"
+    ],
+    "summary": {
+      "ko": "안드로이드와 크롬에서 댓글의 유해 표현을 실시간으로 걸러내는 프로젝트입니다.",
+      "en": "A real-time filter for harmful comments on Android and Chrome."
+    },
+    "details": [
+      {
+        "ko": "표기가 달라진 표현도 비교할 수 있도록 텍스트를 정규화하고, 필터 규칙과 민감도 설정을 적용하는 팀 프로젝트입니다.",
+        "en": "This team project normalizes variations in written text and applies filtering rules with adjustable sensitivity."
+      },
+      {
+        "ko": "앱과 브라우저 확장 프로그램이 같은 형식으로 정보를 주고받도록 정리했습니다. 저장소에는 API와 머신러닝 모델의 분류 결과를 비교하는 실험도 담겨 있습니다.",
+        "en": "The app and extension share a common data format. The repository also includes an experiment comparing an API with a machine learning classifier."
+      }
+    ]
+  },
+  {
+    "name": "Just Speak",
+    "repo": "Learning-English-AI-App",
+    "category": [
+      "mobile",
+      "ai"
+    ],
+    "stack": [
+      "Java",
+      "Gemini",
+      "TTS"
+    ],
+    "summary": {
+      "ko": "여행이나 면접처럼 연습하고 싶은 상황을 골라 영어로 대화하는 안드로이드 앱입니다.",
+      "en": "An Android app for practicing spoken English in situations like travel and interviews."
+    },
+    "details": [
+      {
+        "ko": "사용자가 말한 영어를 텍스트로 바꿔 Gemini에 전달하고 답변을 음성으로 들려줍니다. 대화가 이어지는 동안 직접 듣고 말하는 연습을 할 수 있습니다.",
+        "en": "Speech recognition converts each spoken turn to text. Gemini generates a reply, which is read aloud with text-to-speech."
+      },
+      {
+        "ko": "레벨 테스트, 관심 분야별 학습과 진도 확인 기능을 함께 구성했습니다.",
+        "en": "Learners can take a level test, choose subjects that interest them and track their progress."
+      }
+    ]
+  },
+  {
+    "name": "Condition Coach",
+    "repo": "AI_Agent",
+    "category": [
+      "mobile",
+      "iot",
+      "ai"
+    ],
+    "stack": [
+      "Android",
+      "Health Connect",
+      "OpenAI"
+    ],
+    "summary": {
+      "ko": "매일 기록한 수면과 에너지, 스트레스, 집중력의 변화를 한 주 단위로 돌아보는 앱입니다.",
+      "en": "An Android app for reviewing weekly changes in sleep, energy, stress and focus."
+    },
+    "details": [
+      {
+        "ko": "하루에 한 번 네 가지 항목을 직접 기록하고 메모를 남깁니다. Health Connect를 선택적으로 연동해 수면과 걸음 수 기록도 함께 볼 수 있습니다.",
+        "en": "A daily check-in records four ratings and a short note. An optional Health Connect integration brings in sleep and step data."
+      },
+      {
+        "ko": "최근 7일의 기록을 정리해 보여주며 서버에 연결할 수 없을 때는 기기에서 규칙에 따라 안내를 제공합니다.",
+        "en": "The app summarizes recent patterns and falls back to rule-based suggestions on the device when the server is unavailable."
+      }
+    ]
+  },
+  {
+    "name": "Demand Forecasting",
+    "repo": "Predicting-Demand-Model",
+    "category": [
+      "ai"
+    ],
+    "stack": [
+      "Python",
+      "Data Analysis",
+      "ML"
+    ],
+    "summary": {
+      "ko": "과거 판매 기록을 분석하고 상품별 수요를 예측해 재고 계획을 돕는 프로젝트입니다.",
+      "en": "A demand forecasting project that uses sales records to support inventory planning."
+    },
+    "details": [
+      {
+        "ko": "어떤 상품이 어느 매장에서 얼마나 팔렸는지 파악하기 위해 판매일, 매장, 상품 코드와 판매 수량을 함께 살펴봅니다.",
+        "en": "The analysis considers sales dates, locations, product codes and quantities to study when and where demand changes."
+      },
+      {
+        "ko": "판매 기록을 정리하고 패턴을 분석한 뒤 수요 예측 모델을 만들고 평가하는 과정을 다룹니다.",
+        "en": "The project covers data preparation, exploratory analysis and evaluation of forecasting models."
+      }
+    ]
+  }
+]

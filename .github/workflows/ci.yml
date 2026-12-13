@@ -21,26 +21,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate publications, scripts and public assets
-        run: |
-          node --check research.js
-          node <<'NODE'
-          const fs = require('node:fs');
-          const assert = require('node:assert/strict');
-          const vm = require('node:vm');
-          const { URL } = require('node:url');
-          const read = path => fs.readFileSync(path, 'utf8');
-          const valid = vm.runInNewContext(read('research.js') + '\nPapers.valid', { URL });
-          assert.ok(valid(JSON.parse(read('research.json'))), 'Invalid research data');
+      - name: Build the site with GitHub Pages
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
 
-          const html = read('index.html');
-          const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
-          assert.ok(scripts.length, 'Missing inline scripts');
-          for (const [, script] of scripts) new vm.Script(script);
-          for (const path of ['research.js', 'research.css', 'SunJae-Jeong-CV.pdf']) {
-            assert.ok(html.includes(path) && fs.statSync(path).size > 0, path);
+      - name: Verify site content and public assets
+        run: |
+          for file in _site/js/*.js; do
+            node --input-type=module --check < "$file"
+          done
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { valid } from './_site/js/papers.js';
+
+          const read = path => fs.readFileSync(path, 'utf8');
+          const data = key => JSON.parse(read(`_data/${key}.json`));
+          const html = read('_site/index.html');
+          assert.ok(valid(JSON.parse(read('_site/research.json'))), 'Invalid research data');
+          assert.doesNotMatch(html, /{%|{{/, 'Unrendered template');
+
+          for (const id of ['research', 'projects', 'education', 'experience', 'awards', 'about']) {
+            assert.ok(html.includes(`<section id="${id}"`), id);
           }
-          for (const path of ['admin', 'admin.html']) {
+          for (const [key, marker] of [['projects', 'class="work"'], ['education', 'class="school"']]) {
+            assert.equal(html.split(marker).length - 1, data(key).length, key);
+          }
+          assert.equal(html.split('<article>').length - 1, data('experience').length + data('awards').length);
+          for (const file of ['js/main.js', 'SunJae-Jeong-CV.pdf', ...fs.readdirSync('css').map(f => 'css/' + f)]) {
+            assert.ok(html.includes('./' + file) && fs.statSync('_site/' + file).size > 0, file);
+          }
+          for (const path of ['admin', 'admin.html', '_site/admin', '_site/admin.html']) {
             assert.ok(!fs.existsSync(path), 'Keep the editor out of GitHub Pages');
           }
           NODE

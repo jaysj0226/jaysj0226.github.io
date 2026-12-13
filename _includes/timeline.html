@@ -1,0 +1,16 @@
+<section id="{{ include.key }}" aria-labelledby="{{ include.key }}Title">
+  <h2 id="{{ include.key }}Title"><canvas id="{{ include.key }}Icon" width="20" height="20" aria-hidden="true"></canvas>{{ include.heading }}</h2>
+  <div class="timeline">
+    {% for entry in include.entries %}
+    <article>
+      {% if entry.datetime %}
+      <time datetime="{{ entry.datetime | escape }}">{{ entry.date | escape }}</time>
+      {% else %}
+      <div class="date">{{ entry.date | escape }}</div>
+      {% endif %}
+      <h3 data-en="{{ entry.title.en | escape }}">{{ entry.title.ko | escape }}</h3>
+      <p data-en="{{ entry.description.en | escape }}">{{ entry.description.ko | escape }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>

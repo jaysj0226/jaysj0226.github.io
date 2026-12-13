@@ -1,0 +1,15 @@
+<section id="education" aria-labelledby="educationTitle">
+  <h2 id="educationTitle"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#182843" d="M1 6h3V5h3V4h6v1h3v1h3v4h-1v5h-2v-4h-1v5h-3v1H7v-1H4v-6H1z"/><path fill="#6499ef" d="M3 7h3V6h2V5h4v1h3v1h2v1h-3v1h-3v1H8V9H6V8H3zM6 11h2v1h4v-1h1v4H6z"/><path fill="#f9cb5c" d="M9 7h3v1h3v1h2v4h-1v-3h-2V9h-3V8H9zM16 13h2v3h-2z"/></svg>Education</h2>
+  {% for entry in site.data.education %}
+  <div class="school">
+    <div>
+      <div class="status" data-en="{{ entry.period.en | escape }}">{{ entry.period.ko | escape }}</div>
+      <h3 data-en="{{ entry.school.en | escape }}">{{ entry.school.ko | escape }}</h3>
+      {% if entry.lab %}<p data-en="{{ entry.lab.en | escape }}">{{ entry.lab.ko | escape }}</p>{% endif %}
+    </div>
+    {% if forloop.first %}
+    <a href="./SunJae-Jeong-CV.pdf" download="SunJae-Jeong-CV.pdf"><b><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV">CV 다운로드</span></b><small data-en="English PDF · 1 page">영문 PDF · 1쪽</small></a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>

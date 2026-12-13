@@ -1,0 +1,30 @@
+<section id="projects" aria-labelledby="projectTitle">
+  <div class="row">
+    <h2 id="projectTitle"><canvas id="folderIcon" width="20" height="20" aria-hidden="true"></canvas>Projects</h2>
+    <div class="filters" role="group" aria-label="Project categories">
+      <button data-filter="all" aria-pressed="true" data-en="All">전체</button>
+      <button data-filter="ai" aria-pressed="false">AI / ML</button>
+      <button data-filter="iot" aria-pressed="false">IoT</button>
+      <button data-filter="mobile" aria-pressed="false" data-en="Mobile">모바일</button>
+    </div>
+  </div>
+  <div id="cards" class="grid">
+    {% for item in site.data.projects %}
+    <article class="work" data-repo="{{ item.repo | escape }}" data-categories="{{ item.category | join: ' ' | escape }}">
+      <div class="art"><canvas aria-hidden="true" width="200" height="100"></canvas></div>
+      <div class="info">
+        <h3><button aria-haspopup="dialog">{{ item.name | escape }}<svg aria-hidden="true"><use href="#more"/></svg></button></h3>
+        <p data-en="{{ item.summary.en | escape }}">{{ item.summary.ko | escape }}</p>
+        <div class="tags">
+          {% for tag in item.stack %}<span>{{ tag | escape }}</span>{% endfor %}
+        </div>
+      </div>
+      <template>
+        {% for line in item.details %}
+        <p data-en="{{ line.en | escape }}">{{ line.ko | escape }}</p>
+        {% endfor %}
+      </template>
+    </article>
+    {% endfor %}
+  </div>
+</section>
