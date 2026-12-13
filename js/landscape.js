@@ -7,6 +7,7 @@ const land = document.querySelector('#land'),
   closedEyes = buddy(true);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let animation, gaze, releaseGaze;
+let drawSky, loadingSky;
 function followPointer(event) {
   if (reduce.matches || !event.isPrimary) return;
   clearTimeout(releaseGaze);
@@ -40,7 +41,7 @@ export function landscape() {
   const bg = document.createElement('canvas');
   bg.width = w;
   bg.height = h;
-  const { ctx, r, e, p, path, sparkle, grad } = art(bg);
+  const { ctx, r, e, p, path, grad } = art(bg);
   const rnd = rand(81276),
     pick = (...a) => a[Math.floor(rnd() * a.length)],
     C = (a, b) => (night ? b : a);
@@ -53,12 +54,17 @@ export function landscape() {
     gy = 199;
   const skyline = mobile ? 35 : 0;
   grad(0, h, night ? ['#132049', '#2c3e76', '#615fa0', '#d48da4'] : ['#8ad2ff', '#bde9ff', '#ebfbfc', '#ffedcf']);
-  for (let j = 0; j < 155; j++) {
-    let x = Math.floor(rnd() * w),
-      y = Math.floor(rnd() * 154);
-    if (night && (mobile ? y > 120 || x < 20 || x > w - 20 : x > w * 0.5 || y < 23 || y > 124))
-      r(x, y, 1, 1, pick('#98bcfa', '#fff6dc', '#c1abdf'));
+  if (night && !loadingSky) {
+    loadingSky = import('./sky.js').then(({ setupSky }) => {
+      drawSky = setupSky(landscape);
+      landscape();
+    }).catch(error => {
+      loadingSky = null;
+      console.error('Night sky unavailable', error);
+    });
   }
+  // Preserve the daytime cloud and foliage layout.
+  for (let j = 0; j < 155; j++) { rnd(); rnd(); }
   function cloud(x, y, s) {
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
@@ -91,12 +97,6 @@ export function landscape() {
     r(-48, -1, 31, 2, sun);
     ctx.restore();
   }
-  if (night) {
-    let mx = mobile ? w * 0.83 : cx - 65,
-      my = mobile ? 132 : 48;
-    e(mx, my, 13, 13, '#fff1be');
-    e(mx + 5, my - 4, 11, 11, '#394782');
-  }
   if (!mobile) {
     cloud(-10, 57, 0.78);
     cloud(w * 0.42, 35, 0.45);
@@ -116,18 +116,21 @@ export function landscape() {
       y = 128 + skyline + rnd() * 37;
     if (x > w * 0.47 || y > 158 || mobile) cloud(x, y, 0.28 + rnd() * 0.68);
   }
-  for (let m of [
-    [-0.94, 54, 2],
-    [-0.7, 46, 2],
-    [-0.55, 60, 1],
-    [0.6, 47, 1],
-    [0.76, 38, 2],
-  ]) {
-    let x = cx + m[0] * 100 * scale,
-      y = mobile ? 119 + m[1] / 4 : m[1];
-    if (x < w * 0.5 && !mobile) continue;
-    if (night) sparkle(x, y, m[2], W);
-    else path('#40688e', 1, [x - 2 * m[2], y, x - m[2], y, x, y + m[2], x + m[2], y - 1, x + m[2] * 2, y - 1]);
+  if (night) {
+    drawSky?.(bg, { mobile, cx, lower });
+  } else {
+    for (const m of [
+      [-0.94, 54, 2],
+      [-0.7, 46, 2],
+      [-0.55, 60, 1],
+      [0.6, 47, 1],
+      [0.76, 38, 2],
+    ]) {
+      let x = cx + m[0] * 100 * scale,
+        y = mobile ? 119 + m[1] / 4 : m[1];
+      if (x < w * 0.5 && !mobile) continue;
+      path('#40688e', 1, [x - 2 * m[2], y, x - m[2], y, x, y + m[2], x + m[2], y - 1, x + m[2] * 2, y - 1]);
+    }
   }
   function noise(x, seed) {
     const f = (u) => {

@@ -54,3 +54,27 @@ jobs:
             assert.ok(!fs.existsSync(path), 'Keep the editor out of GitHub Pages');
           }
           NODE
+
+      - name: Check night sky for two observers
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { skyAt, nightTime } from './_site/js/ephemeris.js';
+          import { stars, constellations } from './_site/js/stars.js';
+
+          const time = new Date('2026-12-13T17:15:00Z');
+          const gongju = skyAt(time, 36.46, 127.12, stars);
+          const sydney = skyAt(time, -33.87, 151.21, stars);
+          assert.equal(constellations.length, 88);
+          for (const {lines} of constellations) {
+            for (const i of lines.flat()) assert.ok(Number.isFinite(gongju.stars[i]?.alt));
+          }
+          assert.equal(Math.round(gongju.moon.fraction * 100), 18);
+          assert.equal(gongju.moon.visible, false);
+          assert.equal(gongju.planets.length, 7);
+          assert.equal(gongju.planets.find(p => p.id === 'Venus').reason, 'below');
+          assert.ok(sydney.planets.find(p => p.id === 'Venus').visible);
+          const dusk = nightTime(time, 36.46, 127.12);
+          assert.ok(dusk > time && dusk - time < 86400000);
+          assert.ok(Math.abs(skyAt(dusk, 36.46, 127.12).sun.alt + 12) < 1);
+          NODE
