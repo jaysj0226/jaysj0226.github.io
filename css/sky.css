@@ -1,0 +1,98 @@
+[data-night] #skyOpen:not([hidden]) {
+  position: absolute;
+  right: max(4%, (100% - 1240px) / 2);
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px 9px 10px;
+  border-radius: 24px;
+  border: 1px solid #cbdeff57;
+  background: #101c3dee;
+  box-shadow: 0 3px 12px #080f2870;
+  color: #edf4ff;
+  font-size: .88rem;
+  font-weight: 650;
+}
+:root:not([data-night]) #skyOpen { display: none; }
+#skyOpen canvas { width: 24px; height: 24px; }
+#skyOpen svg { color: #afd4ff; width: 14px; }
+[data-night] #skyOpen:hover { background: #24365c; }
+
+#skyPanel {
+  width: min(94vw, 760px);
+  padding: 24px 30px;
+  max-height: 92dvh;
+  background: #111e38;
+  border: 1px solid #334868;
+  font-size: .94rem;
+  color: #eef5ff;
+  letter-spacing: -.015em;
+}
+#skyPanel .icon { background: #223354; }
+#skyTitle { font-size: 1.5rem; }
+#skyPanel h3 { font-size: 1rem; margin: 14px 0 4px; }
+.skyPlace, .skyRange, .skyClock > div, .skyMoon, .skyChart label, #skyLocate, #skyPlanets li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skyPlace { margin: 18px 0 7px; }
+.skyPlace select, #skyLocate, .skyRange button {
+  border-radius: 10px;
+  border: 1px solid #45618a;
+  background: #1e3052;
+  font: inherit;
+  color: inherit;
+  min-height: 42px;
+  padding: 0 14px;
+}
+.skyPlace select { flex: 1; min-width: 0; cursor: pointer; }
+#skyLocate { color: #c2e6ff; font-weight: 650; }
+#skyPanel button:hover { background: #314e74; }
+#skyPanel :is(select,input):focus-visible { outline: 2px solid #ffe195; outline-offset: 3px; }
+.skyHint, #skyMoonPlace { font-size: .83rem; line-height: 1.55; color: #aec1df; }
+#skyMessage { color: #ffda96; font-size: .88rem; }
+.skyClock {
+  margin-top: 16px;
+  padding: 12px 15px;
+  background: #0b162e;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.skyClock > div { justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+#skyMode { color: #ffda96; }
+#skyDate { font-size: .9em; }
+.skyClock .skyRange { margin-top: 7px; gap: 12px; }
+.skyRange button { font-size: .85rem; padding: 0 11px; min-height: 34px; }
+#skyTime { flex: 1; min-width: 45px; height: 32px; }
+#skyPanel input { accent-color: #a5daff; cursor: pointer; margin: 0; }
+.skyLayout { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 24px; margin: 12px 0; }
+#skyMap { width: 100%; height: auto; image-rendering: auto; }
+.skyChart label { font-size: .88rem; justify-content: center; cursor: pointer; min-height: 36px; color: #c3d8fa; }
+#skyLines { width: 17px; height: 17px; }
+.skyMoon canvas { width: 47px; height: 47px; }
+.skyMoon { padding: 0 0 13px; border-bottom: 1px solid #344565; }
+#skyMoonText { color: #ffe5a1; }
+#skyPlanets { padding: 0; margin: 0; font-size: .87rem; }
+#skyPlanets li { min-height: 32px; gap: 9px; color: #aec1df; }
+#skyPlanets li.visible { color: #fff; }
+#skyPlanets li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--dot);
+}
+#skyPlanets li.visible::before { background: var(--dot); box-shadow: 0 0 6px var(--dot); }
+#skyPlanets span { margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (max-width: 680px) {
+  [data-night] #skyOpen:not([hidden]) { bottom: 9px; font-size: .8rem; padding: 7px 10px; gap: 7px; }
+  #skyPanel { width: min(95vw, 485px); padding: 20px 16px; font-size: .88rem; }
+  #skyPanel .icon { top: 12px; }
+  .skyPlace select, #skyLocate { padding: 0 9px; font-size: .9rem; gap: 6px; }
+  .skyLayout { grid-template-columns: 1fr; gap: 12px; }
+  .skyClock { padding: 10px; }
+  .skyClock .skyRange { gap: 6px; }
+  .skyHint { font-size: .79rem; }
+}
