@@ -1,0 +1,49 @@
+[
+  {
+    "date": "2026.07.03",
+    "datetime": "2026-07-03",
+    "title": {
+      "ko": "한국디지털콘텐츠학회 대학생 논문경진대회 동상",
+      "en": "KDCS Undergraduate Paper Competition · Bronze"
+    },
+    "description": {
+      "ko": "지정학적 충격에 미국 업종별 ETF가 어떻게 반응하는지 분석한 공동 논문으로 수상했습니다. 벡터자기회귀 모형과 회귀분석을 맡았습니다.",
+      "en": "I coauthored a study on how US sector ETFs responded to geopolitical shocks, using vector autoregression and regression analysis."
+    }
+  },
+  {
+    "date": "2026.06",
+    "datetime": "2026-06",
+    "title": {
+      "ko": "ILRC 물류로봇경진대회 우수상",
+      "en": "ILRC Logistics Robot Competition · Excellence Award"
+    },
+    "description": {
+      "ko": "로봇이 화물의 색상을 확인하고 순서대로 하역·이송하도록 제어하는 부분을 구현했습니다. 팀으로 대구테크노파크원장상을 받았습니다.",
+      "en": "Our team received the Daegu TechnoPark President’s Award. I implemented cargo color recognition and the sequence for unloading and moving cargo."
+    }
+  },
+  {
+    "date": "2026.06",
+    "datetime": "2026-06",
+    "title": {
+      "ko": "국립공주대학교 캡스톤디자인 우수상",
+      "en": "Kongju National University · Capstone Excellence Award"
+    },
+    "description": {
+      "ko": "청마루 팀에서 한국어 욕설을 분류하고 문장 안에서 해당 표현의 위치를 찾는 모델을 개발했습니다.",
+      "en": "Our team won for Cheongmaru. I worked on the models that classify Korean profanity and locate it within a sentence."
+    }
+  },
+  {
+    "date": "2023.02 · 2025.08 · 2026.02",
+    "title": {
+      "ko": "성적우수장학금",
+      "en": "Academic Excellence Scholarship"
+    },
+    "description": {
+      "ko": "국립공주대학교에서 세 차례 받았습니다.",
+      "en": "Kongju National University · Three awards"
+    }
+  }
+]
