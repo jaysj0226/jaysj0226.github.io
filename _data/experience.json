@@ -29,7 +29,10 @@
     "date": "2022.03 – 2022.12",
     "title": {
       "ko": "국립공주대학교 창업동아리 회장",
-      "en": "President of the Entrepreneurship Club at Kongju National University"
+      "en": "Entrepreneurship Club President"
+    },
+    "affiliation": {
+      "en": "Kongju National University"
     },
     "description": {
       "ko": "영상에서 배경을 지우고 움직이는 물체만 남기는 방법을 연구했습니다. 적외선 카메라로 찍은 손 사진에서는 OpenCV로 주변과 밝기 차이가 큰 지점을 찾아 표시했습니다.",
