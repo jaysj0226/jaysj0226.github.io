@@ -5,12 +5,11 @@
     <nav aria-label="Menu">
       <button type="button" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="navLinks"><svg aria-hidden="true"><use href="#menuIcon"/></svg></button>
       <div id="navLinks">
-        <a href="#research" data-en="Research">연구</a>
         <a href="#projects" data-en="Projects">프로젝트</a>
-        <a href="#education" data-en="Education">학력</a>
+        <a href="#research" data-en="Research">연구</a>
         <a href="#experience" data-en="Experience">경력</a>
-        <a href="#awards" data-en="Awards">수상</a>
         <a href="#about" data-en="About">소개</a>
+        <a href="mailto:{{ site.data.profile.email | escape }}"><span data-en="Email">이메일</span> <svg aria-hidden="true"><use href="#mail"/></svg></a>
         <a href="https://github.com/jaysj0226" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#gh"/></svg></a>
       </div>
       <div class="tools">
@@ -22,11 +21,12 @@
   <div class="wrap">
     <div class="intro">
       <div class="role">{{ site.data.profile.role | escape }}</div>
-      <h1>{{ site.data.profile.name | escape }}<span>.</span></h1>
-      <p class="lead">{% for line in site.data.profile.intro %}<span data-en="{{ line.en | escape }}">{{ line.ko | escape }}</span>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+      <h1><span data-en="{{ site.data.profile.name | escape }}">정선재</span> <small data-en="정선재">{{ site.data.profile.name | escape }}</small></h1>
+      <p class="degree" data-en="{{ site.data.profile.education.en | escape }}">{{ site.data.profile.education.ko | escape }}</p>
+      <p class="lead" data-en="{{ site.data.profile.intro.en | escape }}">{{ site.data.profile.intro.ko | escape }}</p>
       <div class="actions">
-        <a class="pill primary" href="#research"><svg aria-hidden="true"><use href="#paper"/></svg><span data-en="Research">연구 보기</span></a>
-        <a class="pill" href="./SunJae-Jeong-CV.pdf" download="SunJae-Jeong-CV.pdf"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="CV (PDF)">CV 다운로드</span></a>
+        <a class="pill primary" href="#projects"><svg aria-hidden="true"><use href="#folder"/></svg><span data-en="Projects">대표 프로젝트 보기</span></a>
+        <a class="pill" href="./SunJae-Jeong-CV.pdf" download="SunJae-Jeong-CV.pdf"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="CV (PDF)">영문 CV · PDF</span></a>
       </div>
     </div>
   </div>

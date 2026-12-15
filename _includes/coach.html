@@ -1,0 +1,30 @@
+<figure class="app-example">
+  <figcaption data-en="Sample daily check-in · Each input is out of 10">하루 기록 예시 · 각 항목은 10점 만점</figcaption>
+  <dl class="coach-input">
+    <div><dt data-en="Sleep">수면 상태</dt><dd>7</dd></div>
+    <div><dt data-en="Energy">에너지</dt><dd>6</dd></div>
+    <div><dt data-en="Stress">스트레스</dt><dd>8</dd></div>
+    <div><dt data-en="Focus">집중도</dt><dd>7</dd></div>
+  </dl>
+  <div class="coach-score">
+    <strong data-en="55 / 100 · Fair">55점 · 보통</strong>
+    <span data-en="Calculated on the phone">휴대폰에서 계산한 점수</span>
+  </div>
+  <div class="coach-modes">
+    <div>
+      <b data-en="Server responds">서버 응답 도착</b>
+      <span data-en="The app replaces the local summary and focus with the server’s suggestions.">서버가 보낸 요약과 오늘의 초점으로 바뀝니다.</span>
+      <q data-en="The server summary is now displayed.">AI 서버 요약이 반영되었습니다.</q>
+    </div>
+    <div>
+      <b data-en="Connection fails">서버 연결 실패</b>
+      <span data-en="The phone keeps its own suggestion. With stress at 8, it suggests leaving time between tasks.">스트레스가 8점이라 일정 사이에 여유를 두라는 기기 안내가 남습니다.</span>
+      <q data-en="The server did not respond. Keeping the on-device guidance.">AI 서버 응답을 받지 못해 로컬 안내 문구를 유지합니다.</q>
+    </div>
+  </div>
+  <details>
+    <summary data-en="Why does the score stay at 55?">왜 두 경우 모두 55점일까?</summary>
+    <div data-en="Only the guidance changes. The phone subtracts stress from 10, weights all four inputs and rounds the sum.">서버 응답에 따라 달라지는 건 안내 문구입니다. 점수는 스트레스만 10에서 빼고, 네 항목에 가중치를 곱한 뒤 합계를 반올림합니다.</div>
+    <code>7 × 2.4 + 6 × 3 + (10 − 8) × 2.4 + 7 × 2.2 = 55</code>
+  </details>
+</figure>

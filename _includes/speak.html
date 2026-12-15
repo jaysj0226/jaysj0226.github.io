@@ -1,0 +1,27 @@
+<figure class="app-example">
+  <figcaption data-en="Sample conversation · Hotel check-in">대화 예시 · 호텔 체크인</figcaption>
+  <ol class="speak-turn">
+    <li>
+      <small data-en="Opening line in the app">앱의 첫 질문</small>
+      <span lang="en">Welcome to our hotel! Do you have a reservation, or would you like to book a room?</span>
+    </li>
+    <li class="speak-user">
+      <small data-en="Learner · Speech to text">학습자 · 음성 인식</small>
+      <span lang="en">I have a reservation for two nights.</span>
+    </li>
+    <li>
+      <small data-en="Sample reply · Text to speech">답변 예시 · 음성 합성</small>
+      <span lang="en">Great. What name is the reservation under?</span>
+    </li>
+  </ol>
+  <details>
+    <summary data-en="What if the request to Gemini fails?">Gemini에 보낸 요청이 실패하면?</summary>
+    <div data-en="The app re-enables the microphone and keyboard, then reads a built-in reply aloud.">마이크와 키보드 입력을 다시 열고, 앱에 저장해 둔 문장을 읽어 줍니다.</div>
+    <q lang="en">I see. Could you tell me more about that?</q>
+  </details>
+  <details>
+    <summary data-en="What if the microphone picks up no speech?">목소리가 들리지 않으면?</summary>
+    <div data-en="Speech recognition stops. Instead of sending a blank message, the app prompts the learner to check the microphone.">음성 인식을 멈추고 빈 문장을 보내는 대신 마이크를 확인해 달라는 안내를 띄웁니다.</div>
+    <q data-en="No speech detected. Please check your microphone.">음성이 감지되지 않았습니다. 마이크를 확인해주세요.</q>
+  </details>
+</figure>

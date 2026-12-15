@@ -1,0 +1,9 @@
+<figure class="pipeline">
+  <figcaption data-en="How the retrieval variants selected five sources">답변에 쓸 문서 다섯 개를 고르는 과정</figcaption>
+  <ol>
+    <li><b>BM25 + Vector</b><span data-en="Up to 80 each">각각 최대 80개</span></li>
+    <li><b>RRF</b><span data-en="Top 12 candidates">상위 후보 12개</span></li>
+    <li><b>Cross-Encoder</b><span data-en="Top 5 for the answer">최종 근거 5개</span></li>
+  </ol>
+  <small data-en="Electronics, Table 4 · Retrieval in E1 and E2, including a relevance check before reranking.">Electronics 표 4 · 검색을 개선한 E1과 E2의 실험 설정입니다. 재순위화 전에 질문과 문서가 관련 있는지도 확인했습니다.</small>
+</figure>
