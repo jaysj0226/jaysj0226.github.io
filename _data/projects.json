@@ -6,16 +6,16 @@
       "ai"
     ],
     "name": {
-      "ko": "레시피 RAG 챗봇",
+      "ko": "레시피 챗봇",
       "en": "Recipe chatbot"
     },
     "role": {
-      "ko": "검색 구현 · Electronics 제1저자",
-      "en": "Retrieval · First author, Electronics"
+      "ko": "검색 기능 개발 · 사용자 평가 분석",
+      "en": "Recipe search and user evaluation"
     },
     "summary": {
-      "ko": "자동 평가와 사용자 판단이 엇갈린 답변 6개 중 5개가 메뉴 추천이었습니다.",
-      "en": "Five of the six answers where automated and user ratings diverged were menu recommendations."
+      "ko": "집에 있는 재료로 만들 수 있는 요리와 조리법을 알려 주는 챗봇",
+      "en": "Tell the chatbot what’s in your fridge. It suggests dishes you can make and substitutes for missing ingredients."
     },
     "stack": [
       "Python",
@@ -26,16 +26,65 @@
     ],
     "details": [
       {
-        "ko": "“계란으로 뭘 만들까?”와 “계란 대신 뭘 넣지?”는 같은 재료를 두고도 찾는 정보가 다릅니다. 먼저 질문이 요리 추천인지 재료 대체인지 구분하고, 그에 맞춰 검색어를 바꿨습니다.",
-        "en": "“What can I cook with eggs?” and “What can replace an egg?” share a keyword but call for different sources. I routed each question by intent and rewrote the search query accordingly."
+        "ko": "냉장고에 있는 재료로 저녁 메뉴를 고를 때나 요리 도중 재료가 하나 모자랄 때, 궁금한 점을 바로 물어볼 수 있도록 국내 레시피를 모아 챗봇을 만들었습니다.",
+        "en": "Sometimes you settle on a dish for dinner, look up the recipe and find you’re missing an ingredient or two. I built a chatbot using Korean recipes so you can ask what to use instead or what else you could cook with what you have."
       },
       {
-        "ko": "재료 이름이 정확히 들어간 문서는 BM25로, 표현이 달라도 뜻이 비슷한 문서는 벡터 검색으로 찾았습니다. 두 목록의 순위를 RRF로 합친 뒤 Cross-Encoder로 질문과 문서를 다시 비교했습니다.",
-        "en": "I used BM25 to match ingredient names and vector search to find similar meanings. I merged the two rankings with reciprocal rank fusion (RRF) and used a cross-encoder to score each query and document together."
+        "kind": "questions",
+        "examples": [
+          {
+            "ko": "두부랑 달걀로 간단하게 뭘 만들 수 있을까?",
+            "en": "What’s something easy I can make with tofu and eggs?"
+          },
+          {
+            "ko": "김치찌개에 돼지고기 대신 뭘 넣으면 좋을까?",
+            "en": "What can I use instead of pork in kimchi stew?"
+          },
+          {
+            "ko": "쓰고 남은 양파는 어떻게 보관해야 할까?",
+            "en": "How should I store the rest of an onion after cutting it?"
+          }
+        ],
+        "ko": "어떤 질문을 할 수 있나요?",
+        "en": "What can I ask?"
       },
       {
-        "ko": "요리 질문 60개를 챗봇 세 버전에 똑같이 물었습니다. 답변 180개 가운데 관련성 점수가 있는 171개를 살펴보니, 6개는 관련성 기준을 넘고도 사용자가 만족도·유용성·실행 가능성 중 한 항목 이상을 낮게 평가했습니다. 그중 5개가 메뉴 추천이었습니다.",
-        "en": "I asked three versions the same 60 questions. Of 180 answers, 171 had a valid relevance score. Six cleared the relevance threshold but scored poorly on satisfaction, usefulness or actionability. Five were menu recommendations."
+        "kind": "heading",
+        "ko": "개발 과정에서 고민했던 점",
+        "en": "How I approached recipe search"
+      },
+      {
+        "ko": "“달걀로 뭘 만들까?”와 “달걀 대신 뭘 넣을까?”",
+        "en": "“What can I make with eggs?” and “What can I use instead of eggs?”"
+      },
+      {
+        "ko": "‘달걀’이라는 단어만 보고 검색하면 달걀이 없는 사람에게도 달걀 요리를 추천하게 됩니다.",
+        "en": "Searching for “eggs” in both cases would turn up egg dishes even for the cook who has no eggs."
+      },
+      {
+        "ko": "저는 챗봇의 검색 기능을 맡았습니다. 메뉴를 고르려는지, 다른 재료로 바꾸려는지 먼저 구분한 뒤 질문에 맞게 검색어를 바꾸도록 했습니다.",
+        "en": "I built the search feature. It identifies whether the cook wants a dish or a substitute and uses that distinction to choose the search terms."
+      },
+      {
+        "kind": "heading",
+        "ko": "연구로 이어진 과정",
+        "en": "From building the chatbot to evaluating its answers"
+      },
+      {
+        "ko": "자동 평가에서 좋은 점수를 받은 답변은 실제로 요리할 때도 도움이 될까?",
+        "en": "When an answer scores well in an automated evaluation, can a cook follow it?"
+      },
+      {
+        "ko": "요리 질문 60개를 챗봇 세 버전에 똑같이 물었습니다. 총 180개의 답변을 놓고 자동 평가와 사용자 평가를 비교했습니다.",
+        "en": "We asked three versions of the chatbot the same 60 questions and compared automated scores with user ratings for the 180 answers."
+      },
+      {
+        "ko": "두부조림과 두부구이 중 어느 쪽이 더 쉬운지 묻는 질문에 챗봇은 두 요리의 난이도를 비교했습니다. 자동 평가에서는 질문에 잘 맞는 답으로 나왔지만, 초보자가 그대로 따라 하기엔 조리 과정에 대한 설명이 부족했습니다.",
+        "en": "One question asked whether braised or pan-fried tofu was easier for a beginner. The chatbot compared the two dishes and passed the automated relevance check. But it left out steps a beginner would need to follow the recipe."
+      },
+      {
+        "ko": "이처럼 두 평가가 엇갈린 사례를 분석한 논문을 학술지 Electronics에 제1저자로 게재했습니다.",
+        "en": "I analyzed cases where the two evaluations disagreed and published the findings as first author in Electronics."
       }
     ],
     "links": [
@@ -67,7 +116,11 @@
         },
         "url": "https://doi.org/10.3390/electronics15184231"
       }
-    ]
+    ],
+    "implementation": {
+      "ko": "재료 이름을 그대로 찾는 검색과 뜻이 비슷한 표현도 찾는 검색을 함께 썼습니다. 두 검색 결과의 순위를 합친 뒤, 질문과 각 문서를 다시 비교해 답변에 참고할 자료를 골랐습니다.",
+      "en": "I combined keyword search for exact ingredient names with vector search for similar meanings. I merged the two rankings and compared each candidate with the question to select the sources for the answer."
+    }
   },
   {
     "id": "cheongmaru",
