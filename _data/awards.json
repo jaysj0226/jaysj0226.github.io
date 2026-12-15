@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026.08",
+    "datetime": "2026-08",
+    "title": {
+      "ko": "성적우수장학금",
+      "en": "Academic Excellence Scholarship"
+    },
+    "description": {
+      "ko": "국립공주대학교",
+      "en": "Awarded at Kongju National University."
+    }
+  },
+  {
     "date": "2026.07.03",
     "datetime": "2026-07-03",
     "title": {
@@ -36,14 +48,39 @@
     }
   },
   {
-    "date": "2023.02, 2025.08, 2026.02",
+    "date": "2026.02",
+    "datetime": "2026-02",
     "title": {
-      "ko": "국립공주대학교 성적우수장학금",
+      "ko": "성적우수장학금",
       "en": "Academic Excellence Scholarship"
     },
     "description": {
-      "ko": "컴퓨터공학과 재학 중 세 차례 받았습니다.",
-      "en": "Awarded three times at Kongju National University."
+      "ko": "국립공주대학교",
+      "en": "Awarded at Kongju National University."
+    }
+  },
+  {
+    "date": "2025.08",
+    "datetime": "2025-08",
+    "title": {
+      "ko": "성적우수장학금",
+      "en": "Academic Excellence Scholarship"
+    },
+    "description": {
+      "ko": "국립공주대학교",
+      "en": "Awarded at Kongju National University."
+    }
+  },
+  {
+    "date": "2023.02",
+    "datetime": "2023-02",
+    "title": {
+      "ko": "성적우수장학금",
+      "en": "Academic Excellence Scholarship"
+    },
+    "description": {
+      "ko": "국립공주대학교",
+      "en": "Awarded at Kongju National University."
     }
   }
 ]
