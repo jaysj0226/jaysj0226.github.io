@@ -12,13 +12,7 @@
   font-size: 1.08rem;
   line-height: 1.8;
   max-width: 640px;
-}
-
-.bio strong {
-  display: block;
-  font-size: 1.45rem;
-  margin-bottom: 10px;
-  letter-spacing: -.04em;
+  text-wrap: pretty;
 }
 
 .bio p + p { margin-top: 12px; }
@@ -166,8 +160,6 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 
   .bio { font-size: 1rem; }
 
-  .bio strong { font-size: 1.25rem; }
-
   .contact { gap: 14px; font-size: .95rem; }
 
   .school {
@@ -202,7 +194,6 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 .credentials { min-width: 0; }
 .timeline h4 { margin: 13px 0 -2px; font-size: .935rem; color: var(--blue); }
 .timeline p { text-wrap: pretty; }
-.bio strong { line-height: 1.45; text-wrap: balance; }
 .school a { flex-flow: row wrap; gap: 6px 12px; justify-content: center; }
 .school h3 { font-size: 1.14rem; }
 @media (min-width: 881px) {

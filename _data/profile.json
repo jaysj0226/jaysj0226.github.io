@@ -10,18 +10,14 @@
       "en": "I’m interested in natural language processing and computer vision, and I enjoy finding new problems in data and figuring out how to solve them."
     }
   ],
-  "greeting": {
-    "ko": "“두부조림이랑 두부구이 중에 뭐가 더 쉬워요?”",
-    "en": "“Which is easier to cook, braised tofu or pan-fried tofu?”"
-  },
   "about": [
     {
-      "ko": "레시피 챗봇을 평가할 때 유독 눈에 들어온 질문입니다. 챗봇은 두 요리의 차이를 잘 짚었는데, 사람들은 따라 하기 어렵다고 했습니다. 막상 제가 처음 요리하는 사람이라 생각하고 읽어 보니, 어느 쪽을 골라서 무엇부터 하면 좋을지 알기 어려웠습니다.",
-      "en": "This question stuck with me while I was evaluating a recipe chatbot. The answer made a fair comparison, yet people found it hard to follow. Reading it as a beginner, I could see why. I still had to decide which dish to make and what to do first."
+      "ko": "한국어 댓글을 보면 같은 말도 사람마다 줄여 쓰거나 띄어 쓰는 방식이 다릅니다. 이런 차이가 언어 모델의 해석에 어떤 영향을 주는지 궁금합니다.",
+      "en": "People use different abbreviations and spacing to say the same thing in Korean comments. I’m curious about how those choices affect the way language models interpret a comment."
     },
     {
-      "ko": "사육장 관리 화면을 만들 때도 비슷한 고민을 했습니다. 온도 칸이 비어 있으면 센서부터 살펴야 할지, 사육장 연결을 확인해야 할지 모릅니다. 그래서 센서 하나가 끊겼을 때는 그 센서의 이름을, 사육장 전체에서 값이 오지 않을 때는 ‘측정 없음’을 표시했습니다.",
-      "en": "I ran into a similar question while building EasyRep. A blank temperature field left me wondering whether to check one sensor or the whole enclosure. The portal now names the disconnected sensor and shows “No readings” when the entire enclosure goes quiet."
+      "ko": "여러 각도에서 찍은 사진으로 실내 공간을 3차원으로 복원하는 일에도 관심이 있습니다. 복원한 공간에 열화상 카메라로 측정한 온도를 표시해 보고 싶습니다.",
+      "en": "I’m also interested in reconstructing indoor spaces in 3D from photographs taken at different angles. I’d like to map thermal camera readings onto the surfaces in those models."
     }
   ],
   "email": "samuel62b3221@gmail.com"
