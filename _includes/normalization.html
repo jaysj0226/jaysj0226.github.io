@@ -1,6 +1,6 @@
 <figure class="spanExample">
-  <figcaption data-en="How an inserted dot shifts a match">점 하나로 달라지는 글자 위치</figcaption>
-  <div><b data-en="Original">원문</b><code>저건 <mark>바.보</mark>야</code><span data-en="Target [3, 6)">가릴 범위 [3, 6)</span></div>
-  <div><b data-en="Normalized">정규화</b><code>저건 <mark>바보</mark>야</code><span data-en="Match [3, 5)">찾은 범위 [3, 5)</span></div>
-  <small data-en="Illustrative offsets in Korean. Counting from zero, copying [3, 5) back to the original would miss the last character.">위치를 설명하기 위한 예시입니다. 첫 글자를 0으로 셀 때, 아래의 [3, 5)를 원문에 그대로 적용하면 마지막 ‘보’가 남습니다.</small>
+  <figcaption data-en="How a dot shifts the last character">점 하나로 달라지는 글자 위치</figcaption>
+  <div><b data-en="Original">원문</b><code lang="ko">저건 <mark>바.보</mark>야</code></div>
+  <div><b data-en="Without the dot">기호를 뺀 문장</b><code lang="ko">저건 <mark>바보</mark>야</code></div>
+  <small data-en="Masking the same two positions in the original hides 바 and the dot, leaving 보 visible.">기호를 뺀 문장에서 찾은 위치를 원문에 그대로 쓰면 마지막 글자인 ‘보’가 남습니다.</small>
 </figure>

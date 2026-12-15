@@ -75,10 +75,6 @@
         "en": "When an answer scores well in an automated evaluation, can a cook follow it?"
       },
       {
-        "ko": "요리 질문 60개를 챗봇 세 버전에 똑같이 물었습니다. 총 180개의 답변을 놓고 자동 평가와 사용자 평가를 비교했습니다.",
-        "en": "We asked three versions of the chatbot the same 60 questions and compared automated scores with user ratings for the 180 answers."
-      },
-      {
         "ko": "두부조림과 두부구이 중 어느 쪽이 더 쉬운지 묻는 질문에 챗봇은 두 요리의 난이도를 비교했습니다. 자동 평가에서는 질문에 잘 맞는 답으로 나왔지만, 초보자가 그대로 따라 하기엔 조리 과정에 대한 설명이 부족했습니다.",
         "en": "One question asked whether braised or pan-fried tofu was easier for a beginner. The chatbot compared the two dishes and passed the automated relevance check. But it left out steps a beginner would need to follow the recipe."
       },
@@ -153,12 +149,8 @@
         "en": "Our team built a comment filter for Android and Chrome. I normalized inserted symbols and repeated characters, then searched both the original and normalized text for abusive expressions."
       },
       {
-        "ko": "기호를 지우면 글자 위치가 달라집니다. 두 문장의 길이 비율로 원래 위치를 짐작하고 그 주변에서 같은 문자열을 찾았습니다. 일치하는 문자열이 없으면 추정한 범위를 쓰기 때문에 옆 글자까지 가릴 수 있습니다.",
-        "en": "Removing a symbol shifts the character offsets. I estimated the original position from the length ratio and searched nearby for an exact match. When no match exists, the fallback span can include neighboring characters."
-      },
-      {
-        "ko": "이와 관련해 별도로 진행한 BigComp 연구에서는 표현의 시작점과 끝점이 모두 맞아야 정답으로 인정했습니다.",
-        "en": "In a separate study accepted as a BigComp poster, a prediction counted only when both boundaries matched the reference."
+        "ko": "두 문장의 길이를 비교해 원문에서 가릴 위치를 대략 짚은 뒤, 그 주변에서 같은 표현을 찾았습니다. 일치하는 표현이 없을 때는 처음 짐작한 범위를 쓰기 때문에 옆 글자까지 가려질 수 있습니다.",
+        "en": "I used the ratio of the two sentence lengths to estimate where the expression appeared in the original comment, then looked nearby for an exact match. If the search fails, the filter uses the estimate and may hide an extra character."
       }
     ],
     "links": [
@@ -279,8 +271,8 @@
         "en": "I selected a single category covering noodles, canned goods and shelf-stable meals. I deducted returns from monthly sales and forecast the next six months."
       },
       {
-        "ko": "LSTM은 직전 12개월을 한 묶음으로 만든 뒤 데이터를 나눠서 검증 기간이 짧아졌습니다. 세 모델 모두 2023년 6월까지만 학습하고 7월부터 12월까지 예측하도록 고쳤습니다. 월별 오차는 MAE와 RMSE로 비교했습니다.",
-        "en": "Creating twelve-month input windows before the split shortened the LSTM test period. I moved all three models to a June 2023 cutoff and compared MAE and RMSE on the same six months, July through December."
+        "ko": "LSTM은 직전 12개월의 판매량을 보고 다음 달을 예측합니다. 첫 1년을 입력으로 쓰고 나머지 기간을 같은 비율로 나누자, 평가에 쓸 수 있는 달이 LSTM은 5개월, 다른 두 모델은 8개월로 달라졌습니다.",
+        "en": "The LSTM used the previous 12 months to predict each month’s sales. That left fewer months to split into training and test sets. The same split ratio gave the LSTM five test months and the other two models eight."
       }
     ],
     "links": [
@@ -305,7 +297,11 @@
         },
         "url": "https://github.com/jaysj0226/Predicting-Demand-Model/blob/main/Predicting_model_one.ipynb"
       }
-    ]
+    ],
+    "evaluation": {
+      "ko": "세 모델 모두 2023년 6월까지의 판매 기록으로 학습하고, 7월부터 12월까지 6개월간의 판매량을 예측하도록 바꿨습니다. 예측 오차는 MAE와 RMSE로 비교했습니다.",
+      "en": "I trained all three models on data through June 2023. I then compared their forecasts against monthly sales from July through December using mean absolute error (MAE) and root mean squared error (RMSE)."
+    }
   },
   {
     "id": "condition-coach",

@@ -7,7 +7,7 @@ Personal website for my research and software projects.
 
 | 바꿀 내용 | 파일 |
 | --- | --- |
-| 첫 화면 인사말, 자기소개, 이메일 | [profile.json](_data/profile.json) |
+| 첫 화면 자기소개와 이메일 | [profile.json](_data/profile.json) |
 | 학력, 연구실, 지도교수 | [education.json](_data/education.json) |
 | 경력 | [experience.json](_data/experience.json) |
 | 수상, 장학금 | [awards.json](_data/awards.json) |
@@ -15,10 +15,10 @@ Personal website for my research and software projects.
 | 논문, 발표, 그래프 | [research.json](research.json) |
 | 이력서 | [SunJae-Jeong-CV.pdf](SunJae-Jeong-CV.pdf) |
 
-경력을 추가할 때는 `experience.json`의 일반 항목을 복사해 맨 앞에 붙여 넣습니다. 인턴처럼 자연어 처리와 비전 과제를 따로 적을 때만 `vision`을 붙입니다. 항목 사이에 쉼표를 넣고 `date`, `title`, `description`을 고칩니다. `ko`는 한국어, `en`은 영어입니다. 화면에는 파일에 적은 순서대로 나옵니다.
+경력을 추가할 때는 `experience.json`의 일반 항목을 복사해 맨 앞에 붙여 넣습니다. 인턴처럼 자연어 처리와 비전 과제를 따로 적을 때만 `vision`을 붙입니다. 항목 사이에 쉼표를 넣고 `date`, `title`, `description`을 고칩니다. `ko`는 한국어, `en`은 영어입니다. 이전 연구로 접어 둘 항목에는 `"earlier": true`를 추가합니다. 각 목록에서는 파일에 적은 순서대로 나옵니다.
 
 - 프로젝트 목록은 처음 세 건을 먼저 보여줍니다. 각 항목의 `id`는 이력서 주소와 연구 상세에서 함께 사용합니다. 예를 들어 [청마루](https://jaysj0226.github.io/#project/cheongmaru)는 `cheongmaru`로 연결합니다. 프로젝트의 `repo`는 GitHub 저장소 이름입니다. 카드 순서를 바꿔도 같은 표지가 붙습니다. `category`에는 필터에 맞게 `ai`, `iot`, `mobile` 중 하나 이상을 넣습니다.
-- [프로젝트 상세](_includes/projects.html)에서 그림을 연결합니다. [수동 분무 그래프](_includes/humidity.html)는 [고정한 측정 자료](https://github.com/jaysj0226/EasyRep/tree/c6a23027ae9a72d47f74d10e0431f0fc5bc41983/report-evidence/life-science/T2_humidity)를, [판매량 예시](_includes/forecast.html)는 [가상 데이터 생성 함수](https://github.com/jaysj0226/Predicting-Demand-Model/blob/main/forecast/sales.py)를 사용합니다. 앱 예시는 동작을 설명하기 위해 재구성했습니다.
+- [프로젝트 상세](_includes/projects.html)에서 그림을 연결합니다. [수동 분무 그래프](_includes/humidity.html)는 [고정한 측정 자료](https://github.com/jaysj0226/EasyRep/tree/c6a23027ae9a72d47f74d10e0431f0fc5bc41983/report-evidence/life-science/T2_humidity)를 사용합니다. 월별 판매량 예측은 [평가 기간](_includes/forecast.html)과 [평가 코드](https://github.com/jaysj0226/Predicting-Demand-Model/blob/main/forecast/evaluation.py)를 보여 줍니다. 앱 예시는 동작을 설명하기 위해 재구성했습니다.
 - 논문은 기존 형식대로 한글과 영문을 배열에 차례로 씁니다. 공유 주소에 쓰이는 `id`는 유지합니다. 공개할 수 있는 자료만 커밋합니다.
 - CV는 같은 이름으로 교체하면 첫 화면과 학력란의 다운로드 링크에 함께 반영됩니다.
 

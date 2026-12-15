@@ -10,15 +10,5 @@
       "en": "I’m interested in natural language processing and computer vision, and I enjoy finding new problems in data and figuring out how to solve them."
     }
   ],
-  "about": [
-    {
-      "ko": "한국어 댓글을 보면 같은 말도 사람마다 줄여 쓰거나 띄어 쓰는 방식이 다릅니다. 이런 차이가 언어 모델의 해석에 어떤 영향을 주는지 궁금합니다.",
-      "en": "People use different abbreviations and spacing to say the same thing in Korean comments. I’m curious about how those choices affect the way language models interpret a comment."
-    },
-    {
-      "ko": "여러 각도에서 찍은 사진으로 실내 공간을 3차원으로 복원하는 일에도 관심이 있습니다. 복원한 공간에 열화상 카메라로 측정한 온도를 표시해 보고 싶습니다.",
-      "en": "I’m also interested in reconstructing indoor spaces in 3D from photographs taken at different angles. I’d like to map thermal camera readings onto the surfaces in those models."
-    }
-  ],
   "email": "samuel62b3221@gmail.com"
 }
