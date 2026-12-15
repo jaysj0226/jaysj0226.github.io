@@ -69,27 +69,6 @@ nav {
 
 .intro > * { pointer-events: auto; width: fit-content; }
 
-.role {
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  letter-spacing: .055em;
-  font-size: 1rem;
-  color: #174f7e;
-}
-
-[data-night] .role { color: #b3efff; }
-
-.role::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  background: #2864bf;
-  box-shadow: 0 -3px #6ea8ff inset, 0 0 0 2px var(--ink);
-}
-
 h1 {
   font-size: clamp(3.35rem, 5.25vw, 5.25rem);
   line-height: 1.22;
@@ -103,16 +82,16 @@ h1 {
 }
 h1 small { font-size: .42em; font-weight: 660; letter-spacing: -.032em; }
 :lang(en) h1 { font-size: clamp(2.5rem, 4.65vw, 4.6rem); }
-.degree { font-size: .95rem; font-weight: 550; }
 .lead {
   margin-top: 13px;
   max-width: 31em;
   font-size: clamp(1.06rem, 1.32vw, 1.2rem);
   line-height: 1.66;
-  text-wrap: pretty;
+  text-wrap: balance;
   font-weight: 500;
   letter-spacing: -.025em;
 }
+.lead span { display: block; }
 [data-night] .intro { text-shadow: 0 1px 5px #101f49a6; }
 [data-night] .actions { text-shadow: none; }
 .actions { gap: 12px; flex-wrap: wrap; margin-top: 20px; }
@@ -145,11 +124,9 @@ h1 small { font-size: .42em; font-weight: 660; letter-spacing: -.032em; }
   .intro { width: 47vw; padding: 34px 0 108px; }
   h1 { font-size: 6vw; gap: 10px; }
   :lang(en) h1 { font-size: 4.95vw; }
-  .degree { font-size: .86rem; }
   .lead { font-size: 1rem; }
   .actions { gap: 8px; }
   .actions .pill { padding: 0 12px; gap: 6px; font-size: .9rem; }
-  .role { font-size: .84rem; }
   header { height: 73px; }
 }
 
@@ -213,19 +190,15 @@ h1 small { font-size: .42em; font-weight: 660; letter-spacing: -.032em; }
     text-align: center;
   }
   .intro > * { margin-inline: auto; }
-  .role { font-size: .79rem; }
-  .role::before { height: 7px; width: 7px; }
   h1, :lang(en) h1 { font-size: clamp(2.5rem, 10.6vw, 3.4rem); justify-content: center; }
   h1 small { display: none; }
-  .degree { font-size: .82rem; line-height: 1.55; text-wrap: balance; }
-  .lead { font-size: .975rem; margin-top: 12px; max-width: 420px; line-height: 1.6; text-wrap: balance; }
+  .lead { font-size: .975rem; margin-top: 12px; max-width: 420px; line-height: 1.6; }
   .actions { gap: 9px; margin-top: 17px; justify-content: center; }
   .actions .pill { font-size: .89rem; padding: 0 13px; gap: 7px; }
   .actions svg { width: 17px; height: 17px; }
 }
 
 @media (max-width: 370px) {
-  .role { font-size: .73rem; }
   .lead { font-size: .92rem; }
   .langs { gap: 2px; }
   nav { gap: 4px; }
