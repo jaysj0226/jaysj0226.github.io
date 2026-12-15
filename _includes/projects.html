@@ -25,21 +25,48 @@
       <template>
         <h2 id="projectName" data-en="{{ item.name.en | escape }}">{{ item.name.ko | escape }}</h2>
         <div class="workRole" data-en="{{ item.role.en | escape }}">{{ item.role.ko | escape }}</div>
+        {% if item.id == 'recipe-chatbot' %}
+        <div class="recipe-story">
+          {% for line in item.details %}
+            {% if line.kind %}
+              <h3 data-en="{{ line.en | escape }}">{{ line.ko | escape }}</h3>
+              {% if line.examples %}
+                <ul>
+                  {% for example in line.examples %}
+                  <li data-en="{{ example.en | escape }}">{{ example.ko | escape }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% else %}
+              <p data-en="{{ line.en | escape }}">{{ line.ko | escape }}</p>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% else %}
         <div class="tags">{% for tag in item.stack %}<span>{{ tag | escape }}</span>{% endfor %}</div>
+        {% endif %}
         <div class="resources">
           <a href="https://github.com/jaysj0226/{{ item.repo | escape }}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#gh"/></svg> GitHub</a>
           {% for link in item.links %}
           <a href="{{ link.url | escape }}"{% if link.url contains 'https://' %} target="_blank" rel="noopener noreferrer"{% endif %} data-en="{{ link.label.en | escape }}">{{ link.label.ko | escape }}</a>
           {% endfor %}
         </div>
+        {% if item.id == 'recipe-chatbot' %}
+        <details class="recipe-search">
+          <summary data-en="How the search works">검색 기능 구현 과정</summary>
+          <div class="tags">{% for tag in item.stack %}<span>{{ tag | escape }}</span>{% endfor %}</div>
+          <p data-en="{{ item.implementation.en | escape }}">{{ item.implementation.ko | escape }}</p>
+          {% include retrieval.html %}
+        </details>
+        {% else %}
         {% for line in item.details %}
           <p data-en="{{ line.en | escape }}">{{ line.ko | escape }}</p>
           {% if forloop.first %}
-            {% if item.id == 'recipe-chatbot' %}{% include retrieval.html %}{% endif %}
             {% if item.id == 'cheongmaru' %}{% include normalization.html %}{% endif %}
             {% if item.id == 'easyrep' %}{% include enclosures.html %}{% endif %}
           {% endif %}
         {% endfor %}
+        {% endif %}
         {% if item.id == 'easyrep' %}{% include humidity.html %}{% endif %}
         {% if item.id == 'demand-forecasting' %}{% include forecast.html %}{% endif %}
         {% if item.id == 'just-speak' %}{% include speak.html %}{% endif %}
