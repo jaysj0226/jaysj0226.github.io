@@ -6,7 +6,17 @@
   {% endif %}
   <h3 data-en="{{ include.item.title.en | escape }}">{{ include.item.title.ko | escape }}</h3>
   {% if include.item.vision %}<h4 data-en="Language">자연어 처리</h4>{% endif %}
+  {% if include.item.paper %}
+  <h4 data-en="{{ include.item.paper.topic.en | escape }}">{{ include.item.paper.topic.ko | escape }}</h4>
+  {% endif %}
   <p data-en="{{ include.item.description.en | escape }}">{{ include.item.description.ko | escape }}</p>
+  {% if include.item.paper %}
+  <div class="paperCredit">
+    <span class="status" data-en="{{ include.item.paper.authorship.en | escape }}">{{ include.item.paper.authorship.ko | escape }}</span>
+    <span data-en="{{ include.item.paper.venue.en | escape }}">{{ include.item.paper.venue.ko | escape }}</span>
+    <time datetime="{{ include.item.paper.month | escape }}">{{ include.item.paper.month | replace: '-', '.' | escape }}</time>
+  </div>
+  {% endif %}
   {% if include.item.vision %}
   <h4 data-en="Computer vision">컴퓨터 비전</h4>
   <p data-en="{{ include.item.vision.en | escape }}">{{ include.item.vision.ko | escape }}</p>
