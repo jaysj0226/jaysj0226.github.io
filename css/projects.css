@@ -126,3 +126,18 @@
   .spanExample > div { grid-template-columns: 1fr auto; }
   .spanExample span { grid-column: 1 / -1; margin-top: 5px; }
 }
+
+.recipe-story { margin: 18px 0; line-height: 1.72; text-wrap: pretty; }
+.recipe-story h3 { margin: 22px 0 6px; font-size: 1.1rem; line-height: 1.5; }
+.recipe-story p + p { margin-top: 9px; }
+.recipe-story ul { margin: 4px 0 0; padding-left: 1.3em; }
+.recipe-story li::marker { color: var(--blue); }
+.recipe-search summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--blue);
+  font-weight: 650;
+}
+.recipe-search summary:focus-visible { outline: 3px solid #db6b25; outline-offset: 2px; }
+.recipe-search .tags { margin-top: 0; }
+.recipe-search .pipeline { margin-bottom: 0; }
