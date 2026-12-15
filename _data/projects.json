@@ -132,6 +132,13 @@
       },
       {
         "label": {
+          "ko": "팀 분담표",
+          "en": "Team roles"
+        },
+        "url": "https://github.com/jaysj0226/capstone-design/blob/main/docs/team-ownership.md"
+      },
+      {
+        "label": {
           "ko": "BigComp 실험 설계",
           "en": "BigComp study"
         },

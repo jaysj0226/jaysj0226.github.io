@@ -24,6 +24,16 @@
   font-size: .9rem;
 }
 .app-example details[open] { padding-bottom: 12px; }
+.speak-sample {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  margin: 16px auto 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+#sampleCaption { margin: 8px 0 16px; color: var(--muted); font-size: .88rem; text-align: center; }
 .speak-turn { margin: 16px 0; padding: 0; list-style: none; }
 .speak-turn li { max-width: min(91%, 25rem); width: fit-content; margin-bottom: 10px; }
 .speak-turn small {

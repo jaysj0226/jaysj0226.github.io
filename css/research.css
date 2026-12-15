@@ -284,7 +284,12 @@
   color: var(--muted);
   border-top: 1px solid var(--border);
 }
-.plot .scale span { position: absolute; transform: translateX(-50%); padding-top: 5px; }
+.plot .scale span {
+  position: absolute;
+  transform: translateX(-50%);
+  padding-top: 5px;
+  white-space: nowrap;
+}
 .plot .scale span::before {
   content: '';
   position: absolute;

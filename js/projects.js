@@ -3,6 +3,7 @@ import { registerDialog } from './dialogs.js';
 
 export function initProjects() {
   const dialog = document.querySelector('#project');
+  dialog.addEventListener('close', () => dialog.querySelector('video')?.pause());
   const cards = [...document.querySelectorAll('#cards .work')];
   const more = document.querySelector('#moreProjects');
   const filters = document.querySelector('#projectFilters');

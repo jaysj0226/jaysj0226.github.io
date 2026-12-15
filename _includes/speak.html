@@ -1,19 +1,25 @@
 <figure class="app-example">
   <figcaption data-en="Sample conversation · Hotel check-in">대화 예시 · 호텔 체크인</figcaption>
-  <ol class="speak-turn">
-    <li>
-      <small data-en="Opening line in the app">앱의 첫 질문</small>
-      <span lang="en">Welcome to our hotel! Do you have a reservation, or would you like to book a room?</span>
-    </li>
-    <li class="speak-user">
-      <small data-en="Learner · Speech to text">학습자 · 음성 인식</small>
-      <span lang="en">I have a reservation for two nights.</span>
-    </li>
-    <li>
-      <small data-en="Sample reply · Text to speech">답변 예시 · 음성 합성</small>
-      <span lang="en">Great. What name is the reservation under?</span>
-    </li>
-  </ol>
+  <video class="speak-sample" controls muted playsinline preload="metadata"
+         width="960" height="720" src="./just-speak-sample.mp4" aria-labelledby="sampleCaption"></video>
+  <p id="sampleCaption" data-en="Silent animation of one exchange, based on the app’s dialogue flow.">앱에서 대화가 한 번 오가는 과정을 재구성한 무음 영상입니다.</p>
+  <details>
+    <summary data-en="Read the dialogue">대화 내용 보기</summary>
+    <ol class="speak-turn">
+      <li>
+        <small data-en="Opening line in the app">앱의 첫 질문</small>
+        <span lang="en">Welcome to our hotel! Do you have a reservation, or would you like to book a room?</span>
+      </li>
+      <li class="speak-user">
+        <small data-en="Learner · Speech to text">학습자 · 음성 인식</small>
+        <span lang="en">I have a reservation for two nights.</span>
+      </li>
+      <li>
+        <small data-en="Sample reply · Text to speech">답변 예시 · 음성 합성</small>
+        <span lang="en">Great. What name is the reservation under?</span>
+      </li>
+    </ol>
+  </details>
   <details>
     <summary data-en="What if the request to Gemini fails?">Gemini에 보낸 요청이 실패하면?</summary>
     <div data-en="The app re-enables the microphone and keyboard, then reads a built-in reply aloud.">마이크와 키보드 입력을 다시 열고, 앱에 저장해 둔 문장을 읽어 줍니다.</div>
