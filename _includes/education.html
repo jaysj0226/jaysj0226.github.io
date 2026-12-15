@@ -8,7 +8,7 @@
       {% if entry.lab %}<p data-en="{{ entry.lab.en | escape }}">{{ entry.lab.ko | escape }}</p>{% endif %}
     </div>
     {% if forloop.first %}
-    <a href="./SunJae-Jeong-CV.pdf?v={{ build_id }}" download="SunJae-Jeong-CV.pdf"><b><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV">CV 다운로드</span></b><small data-en="English PDF · 1 page">영문 PDF · 1쪽</small></a>
+    <a href="./SunJae-Jeong-CV.pdf?v={{ build_id }}" download="SunJae-Jeong-CV.pdf"><b><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV">CV 다운로드</span></b><small data-en="One-page PDF in English">영문 PDF 1쪽</small></a>
     {% endif %}
   </div>
   {% endfor %}
