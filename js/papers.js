@@ -30,9 +30,10 @@ function valid(items) {
       !['status', 'title', 'authors', 'summary', 'background', 'methods', 'results'].every((k) =>
         pair(p[k]),
       ) ||
-      !['headline', 'example', 'exampleSource', 'backgroundTitle', 'role'].every(
-        (key) => p[key] == null || pair(p[key]),
-      ) ||
+      !['headline', 'lead', 'example', 'exampleSource', 'backgroundTitle', 'methodsTitle',
+        'resultsTitle', 'evaluationTitle', 'evaluation', 'role', 'detailTitle', 'detail',
+        'projectLabel'].every((key) => p[key] == null || pair(p[key])) ||
+      (p.related && (p.related === p.id || !items.some((q) => q?.id === p.related))) ||
       (p.project && !/^[a-z0-9-]+$/.test(p.project)) ||
       !tr(p.title) ||
       !tr(p.status)
@@ -91,7 +92,10 @@ function chart(c, en) {
   for (const row of c.rows) {
     const line = make('li', 'plotRow');
     const label = make('strong', '', tr(row.label, en));
-    if (row.counts) label.append(make('span', 'count', row.counts.join(' / ')));
+    if (row.counts) {
+      const [count, total] = row.counts;
+      label.append(make('span', 'count', en ? count + ' of ' + total : total + '개 중 ' + count + '개'));
+    }
     const bars = make('div', 'bars');
     row.values.forEach((v, i) => {
       const bar = make('div', 'bar s' + i);
@@ -137,40 +141,53 @@ function original(p, en) {
   link.href = cleanURL(p.link);
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.append(make('span', 'sr', ' · ' + tr(p.title, en)));
+  link.append(make('span', 'sr', ' ' + tr(p.title, en)));
   return link;
 }
 
-function body(p, en = false) {
+function body(p, en = false, catalogue = []) {
   const content = make('div', 'paperBody');
   content.append(venue(p, en, 'venueLine'),
     make('h2', 'paperTitle', tr(p.headline, en) || tr(p.title, en)));
-  if (p.project) {
-    const project = make('a', 'projectRef', en ? 'View the project →' : '관련 프로젝트 보기 →');
-    project.href = '#project/' + p.project;
-    project.setAttribute('aria-haspopup', 'dialog');
-    content.append(project);
+  function section(title, text, parent = content, style = '') {
+    if (!text) return;
+    if (title) parent.append(make('h3', '', title));
+    for (const paragraph of text.split(/\n\n+/)) parent.append(make('p', style, paragraph));
   }
-  const results = tr(p.results, en);
-  content.append(make('p', 'paperLead', results || tr(p.background, en) || tr(p.summary, en)));
-  if (p.chart) content.append(chart(p.chart, en));
-  if (tr(p.example, en)) {
+  const question = tr(p.example, en);
+  const lead = tr(p.lead, en);
+  if (lead) section('', lead, content, 'paperLead');
+  if (question) {
     const example = make('aside', 'paperExample');
-    example.append(make('small', '', tr(p.exampleSource, en)),
-      make('h3', '', tr(p.example, en)), make('p', '', tr(p.background, en)));
+    if (tr(p.exampleSource, en)) example.append(make('small', '', tr(p.exampleSource, en)));
+    section(question, tr(p.background, en), example);
     content.append(example);
+  } else if (!lead) {
+    section('', tr(p.background, en) || tr(p.summary, en), content, 'paperLead');
   }
-  if (tr(p.methods, en)) {
-    const title = results ? (en ? 'Study design' : '비교 방법')
-                          : (en ? 'Methods and study design' : '연구 방법과 실험 설계');
-    content.append(make('h3', '', title), make('p', '', tr(p.methods, en)));
+  section(tr(p.methodsTitle, en) || (en ? 'Study design' : '연구 방법'), tr(p.methods, en));
+  section(tr(p.resultsTitle, en) || (en ? 'Results' : '연구 결과'), tr(p.results, en));
+  if (p.chart) content.append(chart(p.chart, en));
+  if (lead && !question) section(tr(p.backgroundTitle, en), tr(p.background, en));
+  section(tr(p.evaluationTitle, en), tr(p.evaluation, en));
+  section(en ? 'My contribution' : '제가 맡은 일', tr(p.role, en));
+  if (tr(p.detail, en)) {
+    const detail = make('details', 'studyDetails');
+    detail.append(make('summary', '', tr(p.detailTitle, en) || (en ? 'Details' : '자세히 보기')));
+    section('', tr(p.detail, en), detail);
+    content.append(detail);
   }
-  if (results && tr(p.background, en) && !tr(p.example, en)) {
-    content.append(make('h3', '', tr(p.backgroundTitle, en) || (en ? 'Background' : '연구 배경')),
-      make('p', '', tr(p.background, en)));
+  function linkTo(label, hash) {
+    const link = make('a', 'projectRef', label);
+    link.href = hash;
+    link.setAttribute('aria-haspopup', 'dialog');
+    content.append(link);
   }
-  if (tr(p.role, en)) {
-    content.append(make('h3', '', en ? 'My contribution' : '제가 맡은 일'), make('p', '', tr(p.role, en)));
+  const related = catalogue.find((paper) => paper.id === p.related);
+  if (p.project || related) {
+    content.append(make('h3', '', en ? 'Related work' : '함께 읽기'));
+    if (p.project) linkTo(tr(p.projectLabel, en) || (en ? 'View the project' : '관련 프로젝트 보기'), '#project/' + p.project);
+    if (related) linkTo(tr(related.headline, en) || tr(related.title, en), '#paper/' + related.id);
   }
   const ref = make('div', 'citation');
   const title = make('h3', '', tr(p.title, en));
@@ -197,8 +214,8 @@ function render(list, items, en) {
     if (tr(p.summary, en)) box.append(make('p', '', tr(p.summary, en)));
     const actions = make('div', 'paperActions');
     const readMore = make('span', 'readMore', p.chart
-      ? (en ? 'Results and methods' : '결과 그래프와 연구 방법')
-      : (en ? 'Study design' : '실험 설계 보기'));
+      ? (en ? 'View study and results' : '연구 과정과 결과 보기')
+      : (en ? 'View study design' : '실험 설계 보기'));
     readMore.setAttribute('aria-hidden', 'true');
     actions.append(readMore);
     if (cleanURL(p.link)) actions.append(original(p, en));
