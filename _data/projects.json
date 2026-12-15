@@ -10,7 +10,7 @@
       "en": "Recipe chatbot"
     },
     "role": {
-      "ko": "검색 기능 개발 · 사용자 평가 분석",
+      "ko": "검색 기능 개발과 사용자 평가 분석",
       "en": "Recipe search and user evaluation"
     },
     "summary": {
@@ -134,8 +134,8 @@
       "en": "Cheongmaru"
     },
     "role": {
-      "ko": "댓글 정규화 · 캡스톤 우수상",
-      "en": "Text normalization · Capstone award"
+      "ko": "댓글 정규화 담당 (캡스톤 우수상)",
+      "en": "Text normalization (Capstone award)"
     },
     "summary": {
       "ko": "댓글에서 기호를 지운 뒤 찾은 표현을 원문에서는 어디까지 가려야 할까요?",
@@ -210,8 +210,8 @@
       "en": "EasyRep"
     },
     "role": {
-      "ko": "팀장 · 분무 장치와 관리 포털",
-      "en": "Team lead · Misting system and portal"
+      "ko": "팀장으로 분무 장치와 관리 포털 개발",
+      "en": "Team lead, misting system and portal development"
     },
     "summary": {
       "ko": "사육장 세 곳이 펌프 한 대를 씁니다. 물을 뿌릴 곳의 밸브만 열어 분무합니다.",
@@ -260,8 +260,8 @@
       "en": "Monthly sales forecasting"
     },
     "role": {
-      "ko": "시계열 분석 · 검증 기간 조정",
-      "en": "Time series · Comparable evaluation"
+      "ko": "시계열 분석과 검증 기간 조정",
+      "en": "Time series analysis and validation periods"
     },
     "summary": {
       "ko": "같은 비율로 데이터를 나눴는데 LSTM은 5개월, 나머지 두 모델은 8개월을 예측했습니다.",
@@ -320,8 +320,8 @@
       "en": "Condition Coach"
     },
     "role": {
-      "ko": "안드로이드 · 오프라인 처리",
-      "en": "Android · Offline guidance"
+      "ko": "안드로이드 앱의 오프라인 처리",
+      "en": "Offline guidance on Android"
     },
     "summary": {
       "ko": "서버가 응답하지 않는 날에도 휴대폰에서 오늘의 점수와 안내를 볼 수 있습니다.",
@@ -371,8 +371,8 @@
       "en": "Just Speak"
     },
     "role": {
-      "ko": "안드로이드 · 영어 회화",
-      "en": "Android · Spoken English"
+      "ko": "안드로이드 영어 회화 앱",
+      "en": "English conversation practice on Android"
     },
     "summary": {
       "ko": "여행이나 면접 상황을 골라 영어로 말하고, 상대의 답을 음성으로 듣는 연습 앱입니다.",

@@ -53,7 +53,7 @@ export function setupSky(redraw) {
       ['북', '북동', '동', '남동', '남', '남서', '서', '북서'],
       ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
     );
-    return names[Math.round(az / 45) % 8] + ' · ' + Math.round(alt) + '°';
+    return names[Math.round(az / 45) % 8] + ' ' + Math.round(alt) + '°';
   }
   function describe() {
     const { moon, planets } = sky;
@@ -77,17 +77,17 @@ export function setupSky(redraw) {
       ? (quarter * 2) % 8
       : Math.floor(moon.phase / 90) * 2 + 1;
     const phase = tr(...phases[index]);
-    const title = phase + ' · ' + Math.round(moon.fraction * 100) + '%';
+    const title = phase + ' ' + Math.round(moon.fraction * 100) + '%';
     $('skyMoonText').textContent = title;
     $('skyMoonPlace').textContent = moon.visible ? direction(moon) : tr(...reasons.below);
     phaseIcon(panel.querySelector('.skyMoon canvas'), moon);
     phaseIcon(open.querySelector('canvas'), moon);
     const caption =
       tr(site[0], site[1]) +
-      ' · ' +
+      ' ' +
       (preview ? tr('밤하늘 미리보기', 'Sky preview') : tr('밤하늘', 'Night sky'));
     open.querySelector('span').textContent = caption;
-    open.setAttribute('aria-label', caption + ' · ' + title);
+    open.setAttribute('aria-label', caption + ', ' + title);
     $('skyClose').ariaLabel = tr('닫기', 'Close');
     city.ariaLabel = tr('관측 도시', 'Observing location');
     slider.ariaLabel = tr('앞으로 24시간', 'Next 24 hours');
@@ -107,7 +107,7 @@ export function setupSky(redraw) {
         li.title =
           tr('방위각 ', 'Azimuth ') +
           Math.round(p.az) +
-          '° · ' +
+          '°, ' +
           tr('고도 ', 'Altitude ') +
           Math.round(p.alt) +
           '°';

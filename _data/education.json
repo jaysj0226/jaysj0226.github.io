@@ -5,12 +5,12 @@
       "en": "Mar 2021 – Feb 2027 (expected)"
     },
     "school": {
-      "ko": "국립공주대학교 컴퓨터공학과 · 학사과정",
-      "en": "Kongju National University · B.S. in Computer Engineering"
+      "ko": "국립공주대학교 컴퓨터공학과 학사과정",
+      "en": "B.S. in Computer Engineering, Kongju National University"
     },
     "lab": {
-      "ko": "DATA-UX Lab 학부연구생 · 지도교수 서영정",
-      "en": "Undergraduate researcher, DATA-UX Lab · Advisor: Prof. Youngjung Suh"
+      "ko": "DATA-UX Lab 학부연구생 (지도교수 서영정)",
+      "en": "Undergraduate researcher at DATA-UX Lab, advised by Prof. Youngjung Suh"
     }
   }
 ]

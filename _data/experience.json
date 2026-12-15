@@ -2,8 +2,8 @@
   {
     "date": "2026.07 – 2026.08",
     "title": {
-      "ko": "와이매틱스 · AI 연구개발 인턴",
-      "en": "Ymatics · AI Research Intern"
+      "ko": "와이매틱스 AI 연구개발 인턴",
+      "en": "AI Research Intern at Ymatics"
     },
     "description": {
       "ko": "긴급신고 대화로 사건 유형을 분류하는 KcELECTRA를 학습시켰습니다. 오분류된 대화를 살펴보며 모델이 자주 혼동하는 사건 유형을 정리했습니다.",
@@ -15,10 +15,10 @@
     }
   },
   {
-    "date": "2025.04 – 2025.11 · 2026.03 – 2026.09",
+    "date": "2025.04 – 2025.11, 2026.03 – 2026.09",
     "title": {
-      "ko": "국립공주대학교 DATA-UX Lab · 학부연구생",
-      "en": "DATA-UX Lab · Undergraduate Researcher"
+      "ko": "국립공주대학교 DATA-UX Lab 학부연구생",
+      "en": "Undergraduate Researcher at DATA-UX Lab"
     },
     "description": {
       "ko": "한국어 레시피 검색에 BM25와 벡터 검색을 함께 쓰고, 질문과 문서를 다시 비교해 순위를 매겼습니다. FastAPI로 답변을 제공하고 사용자 평가와 RAGAS 점수를 비교했습니다.",
@@ -28,8 +28,8 @@
   {
     "date": "2022.09 – 2022.12",
     "title": {
-      "ko": "국립공주대학교 · 적외선 영상 연구",
-      "en": "Kongju National University · Infrared vision"
+      "ko": "국립공주대학교 적외선 영상 연구",
+      "en": "Infrared vision at Kongju National University"
     },
     "description": {
       "ko": "드론의 적외선 영상에서 열원을 찾는 알고리즘을 Python으로 구현하는 작업에 참여했습니다.",
@@ -39,8 +39,8 @@
   {
     "date": "2022.01 – 2022.06",
     "title": {
-      "ko": "국립공주대학교 · 차량 통신 연구",
-      "en": "Kongju National University · Vehicular networks"
+      "ko": "국립공주대학교 차량 통신 연구",
+      "en": "Vehicular networks at Kongju National University"
     },
     "description": {
       "ko": "차량 한 대가 보낸 긴급 메시지가 주변 차량으로 어떻게 퍼지는지 C++과 ns-3로 시뮬레이션했습니다.",

@@ -94,7 +94,6 @@
   color: var(--blue);
 }
 
-.readMore::after { content: '→'; font-size: 1.1em; }
 .paperActions .original { position: relative; min-height: 30px; display: inline-flex; align-items: center; }
 .notice { padding: 24px; color: var(--muted); }
 
@@ -204,6 +203,23 @@
 .paperBody .original { display: inline-flex; margin-top: 20px; }
 
 .paperBody .paperLead { color: var(--ink); font-size: 1.04rem; }
+.paperBody p + p { margin-top: .7em; }
+.paperBody h3 { line-height: 1.5; text-wrap: pretty; }
+.paperBody .studyDetails {
+  margin-top: 20px;
+  padding: 0 16px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.studyDetails summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 12px 0;
+  font-weight: 650;
+}
+.studyDetails summary:focus-visible { outline: 3px solid #db6b25; }
+.studyDetails[open] { padding-bottom: 16px; }
 .paperBody .paperExample {
   margin: 24px 0;
   border-left: 3px solid var(--blue);
@@ -343,5 +359,5 @@
   .plot .axis { font-size: .75rem; }
 }
 
-.projectRef { display: inline-block; color: var(--blue); font-weight: 650; font-size: .95rem; margin-bottom: 12px; }
+.projectRef { display: block; width: fit-content; color: var(--blue); font-weight: 650; font-size: .95rem; padding: 5px 0; }
 .projectRef:hover { text-decoration: underline; text-underline-offset: 4px; }

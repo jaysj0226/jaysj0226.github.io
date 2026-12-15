@@ -4,7 +4,7 @@
     "datetime": "2026-07-03",
     "title": {
       "ko": "한국디지털콘텐츠학회 대학생 논문경진대회 동상",
-      "en": "KDCS Undergraduate Paper Competition · Bronze"
+      "en": "Bronze Award, KDCS Undergraduate Paper Competition"
     },
     "description": {
       "ko": "지정학적 충격에 따른 미국 업종별 ETF의 반응을 공동 연구했습니다. 벡터자기회귀 모형과 회귀분석을 맡았습니다.",
@@ -16,7 +16,7 @@
     "datetime": "2026-06",
     "title": {
       "ko": "ILRC 물류로봇경진대회 우수상",
-      "en": "ILRC Logistics Robot Competition · Excellence Award"
+      "en": "Excellence Award, ILRC Logistics Robot Competition"
     },
     "description": {
       "ko": "화물의 색을 인식하고 순서에 맞춰 하역과 이송을 제어하는 코드를 작성했습니다. 팀으로 대구테크노파크원장상을 받았습니다.",
@@ -28,7 +28,7 @@
     "datetime": "2026-06",
     "title": {
       "ko": "국립공주대학교 캡스톤디자인 우수상",
-      "en": "Kongju National University · Capstone Excellence Award"
+      "en": "Capstone Excellence Award, Kongju National University"
     },
     "description": {
       "ko": "청마루 팀에서 한국어 댓글의 욕설을 분류하고, 문장 안에서 가릴 구간을 찾는 모델을 개발했습니다.",
@@ -36,7 +36,7 @@
     }
   },
   {
-    "date": "2023.02 · 2025.08 · 2026.02",
+    "date": "2023.02, 2025.08, 2026.02",
     "title": {
       "ko": "국립공주대학교 성적우수장학금",
       "en": "Academic Excellence Scholarship"

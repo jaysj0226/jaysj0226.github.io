@@ -21,7 +21,7 @@ export async function loadPapers() {
       show(id) {
         const paper = catalogue.find((p) => p.id === id);
         if (!paper) return false;
-        const text = Papers.body(paper, english());
+        const text = Papers.body(paper, english(), catalogue);
         text.querySelector('h2').id = 'paperName';
         $('#studyText').replaceChildren(text);
         return true;
