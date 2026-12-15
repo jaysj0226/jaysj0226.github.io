@@ -6,6 +6,17 @@ const publications = $('.publications');
 let catalogue;
 const english = () => document.documentElement.lang === 'en';
 
+function revealEarlierResearch() {
+  if (location.hash !== '#earlier-research') return;
+  const section = $('#earlier-research')?.closest('details');
+  if (!section) return;
+  section.open = true;
+  section.scrollIntoView({ behavior: 'instant' });
+}
+
+window.addEventListener('hashchange', revealEarlierResearch);
+window.addEventListener('pageshow', revealEarlierResearch);
+
 export function refreshStudies() {
   if (catalogue) Papers.render(publications, catalogue, english());
   $('#studyClose').setAttribute('aria-label', english() ? 'Close' : '닫기');
@@ -39,5 +50,8 @@ export async function loadPapers() {
     retry.onclick = loadPapers;
     publications.replaceChildren(retry);
     if (location.hash.startsWith('#paper/')) $('#research').scrollIntoView({ behavior: 'instant' });
+  } finally {
+    // Loading publications changes the position of the experience section.
+    revealEarlierResearch();
   }
 }
