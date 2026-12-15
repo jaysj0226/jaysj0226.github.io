@@ -1,14 +1,15 @@
 {
   "name": "SunJae Jeong",
-  "role": "APPLIED AI  ·  KOREAN NLP & RAG",
-  "education": {
-    "ko": "국립공주대학교 컴퓨터공학과 · 2027.02 졸업 예정",
-    "en": "Computer Engineering, Kongju National University · Feb 2027 (expected)"
-  },
-  "intro": {
-    "ko": "레시피 챗봇의 검색 기능을 만들었습니다. 답변 180개를 놓고 자동 평가와 사용자 판단이 어디서 엇갈리는지 살폈습니다.",
-    "en": "I built the search system for a Korean recipe chatbot and compared automated scores with user ratings across 180 answers."
-  },
+  "intro": [
+    {
+      "ko": "국립공주대학교에서 컴퓨터공학을 공부하고 있습니다.",
+      "en": "I study computer engineering at Kongju National University."
+    },
+    {
+      "ko": "자연어 처리와 컴퓨터 비전에 관심이 많으며, 데이터 속에서 새로운 문제를 발견하고 해결해 나가는 과정을 좋아합니다.",
+      "en": "I’m interested in natural language processing and computer vision, and I enjoy finding new problems in data and figuring out how to solve them."
+    }
+  ],
   "greeting": {
     "ko": "“두부조림이랑 두부구이 중에 뭐가 더 쉬워요?”",
     "en": "“Which is easier to cook, braised tofu or pan-fried tofu?”"
