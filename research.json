@@ -233,6 +233,63 @@
     ]
   },
   {
+    "id": "kdcs-2026",
+    "venue": "KDCS 2026",
+    "date": "2026-07-03",
+    "status": [
+      "대학생 논문경진대회 동상",
+      "Bronze, Undergraduate Paper Competition"
+    ],
+    "title": [
+      "지정학적 충격과 미국 섹터 ETF의 차별적 반응: GPR-Threat 조기경보 시스템을 활용한 실증 분석",
+      "Differential Responses of U.S. Sector ETFs to Geopolitical Shocks: An Empirical Analysis Using the GPR-Threat Early Warning System"
+    ],
+    "authors": [
+      "정선재, 김민우, 서영정. 2026 한국디지털콘텐츠학회 하계종합학술대회 대학생 논문경진대회.",
+      "SunJae Jeong, Minwoo Kim and Youngjung Suh. Undergraduate Paper Competition, 2026 Summer Conference of the Digital Contents Society."
+    ],
+    "headline": [
+      "우크라이나 전쟁을 앞두고 엇갈린 미국 에너지주와 소비재주",
+      "How U.S. energy and consumer stocks diverged before the invasion of Ukraine"
+    ],
+    "summary": [
+      "러시아군이 우크라이나 국경에 집결하던 시기, 미국 에너지주는 시장 평균보다 높은 수익률을, 소비재주는 낮은 수익률을 기록했습니다. 전쟁과 무역 갈등 등 41건을 놓고 미국 7개 업종의 주가 흐름을 비교했습니다.",
+      "As Russian troops gathered near Ukraine, U.S. energy stocks outpaced the market while consumer stocks lagged. We compared seven U.S. sectors across 41 events, including wars and trade disputes."
+    ],
+    "background": [
+      "러시아가 우크라이나를 침공한 2022년 2월 24일의 주가만 봐서는 그 전부터 전쟁 가능성이 주가에 얼마나 반영됐는지 알기 어렵습니다. 그래서 러시아군이 국경에 집결하던 한 달 전인 1월 24일도 따로 살펴봤습니다.",
+      "Russia invaded Ukraine on February 24, 2022. Looking only at the invasion date could miss changes that had already taken place. We also studied January 24, a month earlier, when Russian troops were massing near the border."
+    ],
+    "methodsTitle": [
+      "시장 전체의 움직임을 빼고 보면",
+      "How we compared each sector with the market"
+    ],
+    "methods": [
+      "가령 미국 증시가 2% 오른 날 에너지주가 1% 올랐다면, 에너지주는 시장보다 1%포인트 뒤처진 셈입니다.\n\n업종별로 여러 기업의 주식을 한데 묶은 펀드(ETF)를 하나씩 골랐습니다. 비교 기준은 미국 증시를 대표하는 S&P 500 지수를 따라가는 펀드입니다. 매일 각 업종과 시장의 수익률 차이를 구한 뒤, 분석 기간 동안 그 차이를 더했습니다.",
+      "If U.S. stocks rise 2% and energy stocks rise 1%, energy stocks have gained ground but still trail the market by one percentage point.\n\nWe chose seven exchange-traded funds (ETFs), each holding stocks from one industry. For each day around an event, we subtracted the return of a fund tracking the S&P 500 from each sector fund’s return. We then added up the daily differences."
+    ],
+    "resultsTitle": [
+      "에너지주와 소비재주의 수익률 격차",
+      "How far apart were the two sectors?"
+    ],
+    "results": [
+      "1월 24일 전후로 하루하루의 차이를 더해 보니 에너지 ETF는 시장보다 43.7%포인트 앞섰고, 소비재 ETF는 11.2%포인트 뒤처졌습니다. 두 업종 사이에는 54.9%포인트의 차이가 났습니다.",
+      "Over the period around January 24, the energy fund finished 43.7 percentage points ahead of the market. The consumer fund fell 11.2 points behind, leaving a gap of 54.9 percentage points."
+    ],
+    "role": [
+      "저는 유가와 달러 가치가 변할 때 업종별 수익률이 어떻게 달라지는지 분석했습니다. 국제 정세가 불안해졌다는 신호로 이후의 수익률도 예측할 수 있을지 살펴봤지만, 7개 업종 모두에서 뚜렷한 근거를 찾기 어려웠습니다.",
+      "I examined how sector returns varied with oil prices and the value of the dollar. Across all seven sectors, I found no clear evidence that changes in the geopolitical risk index helped predict subsequent daily returns."
+    ],
+    "detailTitle": [
+      "분석 기간과 조기경보의 한계",
+      "Time windows and limits of the early warnings"
+    ],
+    "detail": [
+      "2001년부터 2026년까지 발생한 사건 41건을 골랐습니다. 각 사건을 기준으로 직전 30일, 당일부터 5일 뒤까지, 6일 뒤부터 30일 뒤까지 세 구간을 비교했습니다. 업종별 반응을 비교할 때는 회귀분석을, 여러 지표의 변화가 어떤 순서로 나타나는지 살필 때는 벡터자기회귀 모형을 썼습니다.\n\n국제 분쟁의 위협을 나타내는 지수(GPR-Threat)에 조기경보 기준을 적용해 과거 자료를 검토했습니다. 사건 41건 중 26건에서 사전에 경보가 울렸습니다. 경보 전체를 놓고 보면 그중 52%만 실제 사건으로 이어졌습니다.",
+      "For 41 events from 2001 to 2026, we examined three windows. The first covered the preceding 30 days, the second ran from the event date through day 5, and the third covered days 6 to 30. I used regression to compare sectors and vector autoregression to study the timing of changes across indicators.\n\nWhen we tested a warning rule based on the GPR-Threat index on historical data, it flagged 26 of the 41 events in advance. Of all the alerts it issued, 52% were followed by an event."
+    ]
+  },
+  {
     "id": "kcc-2026",
     "venue": "KCC 2026",
     "date": "2026-06-24",
@@ -365,6 +422,114 @@
     "projectLabel": [
       "레시피 챗봇 개발 과정",
       "Building the recipe chatbot"
+    ]
+  },
+  {
+    "id": "infrared-drone-2022",
+    "venue": "한국콘텐츠학회",
+    "venueEn": "Korea Contents Association",
+    "month": "2022-07",
+    "status": [
+      "제1저자",
+      "First author"
+    ],
+    "title": [
+      "적외선 카메라를 통한 순찰 인공지능 드론 알고리즘 개발",
+      "Development of Patrol Artificial Intelligence Drone Algorithm through Infrared Camera"
+    ],
+    "authors": [
+      "정선재, 신송희, 박지수, 이두한, 한승희. 한국콘텐츠학회 2022 국내종합학술대회, 187–188쪽.",
+      "SunJae Jeong, SongHee Shin, JiSu Park, DooHan Lee and SeungHee Han. 2022 Korea Contents Association Conference, pp. 187–188."
+    ],
+    "headline": [
+      "적외선 사진에서 손가락을 따라 찍힌 점들",
+      "What stood out in an infrared image of a hand"
+    ],
+    "summary": [
+      "창업동아리에서 야간 순찰용 드론을 구상하며 적외선으로 찍은 손 사진을 분석했습니다. 주변과 밝기 차이가 큰 곳에 점을 찍어 보니 손바닥보다 손가락 사이에 점이 몰렸습니다.",
+      "Our entrepreneurship club explored infrared imaging for a night patrol drone. In a test image, the computer marked far more points between the fingers than in the middle of the palm."
+    ],
+    "background": [
+      "밤에는 사람의 옷과 배경이 비슷하게 어두워 보일 때가 있습니다. 적외선 카메라로 보면 온도 차이에 따라 두 부분이 서로 다른 색으로 나타날 수 있습니다. 창업동아리에서 야간 순찰용 드론을 구상할 때 적외선 카메라를 고른 이유입니다.",
+      "At night, a person’s clothing can blend into a dark background. An infrared camera can display temperature differences as different colors. That was why our entrepreneurship club chose to explore infrared imaging for a night patrol drone."
+    ],
+    "methodsTitle": [
+      "영상에서 움직이는 부분만 남기기",
+      "Separating movement from the background"
+    ],
+    "methods": [
+      "사람이 팔을 뻗는 영상을 한 장면씩 비교했습니다. 같은 자리에 계속 보이는 벽을 배경으로 보고 지우자, 팔이 움직인 부분이 드러났습니다.",
+      "We compared successive frames of a video of a person reaching out. We filtered out parts of the scene that stayed in place, such as the wall, to isolate the movement of the arm."
+    ],
+    "resultsTitle": [
+      "손바닥과 손가락 사이의 차이",
+      "The palm and the gaps between the fingers"
+    ],
+    "results": [
+      "이번에는 적외선 카메라로 손을 찍은 사진 한 장을 썼습니다. 컴퓨터가 주변과 밝기 차이가 큰 곳을 찾아 동그라미를 그리게 했습니다. 색이 고른 손바닥 한가운데는 거의 비어 있었고, 손가락과 배경이 맞닿는 곳에는 동그라미가 여러 겹 포개졌습니다.\n\n손에서 멀리 떨어진 배경에도 같은 표시가 찍혔습니다. 점의 위치만 보고 어디까지가 손인지 가려내기는 어려웠습니다.",
+      "In a separate experiment, we used a single infrared photograph of a hand. We drew circles around points where the brightness differed sharply from nearby pixels. The center of the palm was nearly empty, while the circles overlapped where the fingers met the background.\n\nCircles also appeared in the background, well away from the hand. The dots alone could not tell us where the hand ended."
+    ],
+    "detailTitle": [
+      "배경을 지우고 점을 찾은 방법",
+      "Background subtraction and feature detection"
+    ],
+    "detail": [
+      "영상에서는 가우시안 혼합 모델(GMM)로 각 위치에 자주 나타나는 밝기와 색을 학습해 배경을 걸러냈습니다. 손 사진에는 OpenCV의 ORB를 적용해 주변과 구별되는 지점인 특징점을 찾았습니다. 논문 그림 1은 배경을 분리한 영상의 한 장면이고, 그림 2는 손 사진에 특징점을 표시한 결과입니다.",
+      "For the video, we used a Gaussian mixture model (GMM) to learn the typical pixel values at each location and filter out the background. For the hand image, we used OpenCV’s ORB detector to find distinctive points. Figure 1 shows background subtraction in the video. Figure 2 shows the keypoints in the infrared image."
+    ]
+  },
+  {
+    "id": "kics-2022",
+    "venue": "한국통신학회",
+    "venueEn": "KICS 2022",
+    "month": "2022-06",
+    "status": [
+      "공동저자",
+      "Co-author"
+    ],
+    "title": [
+      "Vehicle ad hoc network에서 긴급 메시지 전송을 위한 효율적인 broadcast 기법 연구",
+      "A Study on the Efficient Broadcast Technique for Emergency Message Transmission in Vehicle Ad hoc Networks"
+    ],
+    "authors": [
+      "김병찬, 박원종, 방재현, 한나경, 정선재, 박서연, 오승민. 2022년도 한국통신학회 하계종합학술발표회, 1764–1765쪽.",
+      "Byoungchan Kim, Wonjong Park, Jaehyun Bang, Nakyoung Han, Sunjae Jeong, Seoyeon Park and Seungmin Oh. KICS Summer Conference 2022, pp. 1764–1765."
+    ],
+    "headline": [
+      "마주 오는 차도 구급차 알림을 다시 보내야 할까?",
+      "Should oncoming cars pass along an ambulance alert?"
+    ],
+    "summary": [
+      "구급차와 같은 방향으로 달리는 차들만 알림을 전달하도록 했습니다. 직선 도로를 가정한 모의실험에서 모든 차가 알림을 전달할 때보다 통신량이 40~50% 줄었습니다.",
+      "We let only vehicles traveling in the same direction as the ambulance relay its alert. On a simulated straight road, this reduced network traffic by 40–50% compared with having every vehicle relay it."
+    ],
+    "background": [
+      "구급차가 다가온다는 소식을 앞차들이 차례로 전달하면 아직 사이렌이 들리지 않는 운전자도 미리 알 수 있습니다. 그런데 옆 차로와 맞은편에서까지 같은 알림을 보내면 한 대의 차가 똑같은 알림을 여러 번 받습니다. 이렇게 중복되는 전송을 줄이면 알림이 더 빨리 도착할지 살펴봤습니다.",
+      "When the car ahead of an ambulance passes its alert to the next car, the message can reach drivers beyond earshot of the siren. If every nearby car repeats it, the same message can reach a single car several times."
+    ],
+    "methodsTitle": [
+      "같은 방향으로 달리는 차를 고르는 방법",
+      "Choosing which cars relay the message"
+    ],
+    "methods": [
+      "차로가 네 개인 직선 도로를 컴퓨터로 재현했습니다. 차량 수를 50대에서 200대까지 늘려 가며 두 가지 방식을 비교했습니다.\n\n처음에는 알림을 받은 모든 차가 주변에 알림을 다시 보냈습니다. 다음에는 GPS로 각 차의 이전 위치와 현재 위치를 비교해 구급차와 같은 방향으로 달리는 차만 알림을 전달하도록 했습니다.",
+      "We simulated a straight four-lane road with 50 to 200 vehicles. In one version, every vehicle that received the alert sent it on. In the other, we compared each vehicle’s previous and current GPS positions to determine its direction. Only vehicles heading the same way as the ambulance passed the alert along."
+    ],
+    "resultsTitle": [
+      "알림이 도착하기까지 걸린 시간",
+      "How long the alert took to arrive"
+    ],
+    "results": [
+      "같은 방향의 차만 알림을 다시 보내자 차량들이 주고받은 데이터의 양은 40~50% 줄었습니다. 각 차량에 알림이 도착하기까지 걸린 시간도 평균 50~60% 짧아졌습니다.\n\n이 실험에서 차들은 모두 직진했습니다. 교차로에서 방향을 바꾸는 차에도 같은 기준을 적용할 수 있을지는 다음 과제로 남았습니다.",
+      "Restricting relays to vehicles heading the same way reduced the amount of data transmitted by 40–50%. The average time for an alert to reach a vehicle fell by 50–60%.\n\nAll vehicles traveled straight ahead in this simulation. We left open the question of how the rule would work when cars turn at intersections."
+    ],
+    "detailTitle": [
+      "모의실험 조건과 비교 기준",
+      "Simulation settings and baseline"
+    ],
+    "detail": [
+      "네트워크 시뮬레이터 ns-3에서 차량 수를 10대씩 늘렸습니다. 차량 속도는 시속 90~108km, 통신 반경은 50m, 알림 하나의 크기는 250바이트로 설정했습니다. 각 조건에서 60초 동안 두 방식의 통신량과 차량당 평균 지연 시간을 측정했습니다. 논문 그림 2와 3에 차량 수에 따른 결과를 담았습니다.",
+      "We used the ns-3 network simulator and increased the number of vehicles in steps of ten. Vehicles traveled at 90–108 km/h, with a communication range of 50 m and a message size of 250 bytes. Each run lasted 60 seconds. Figures 2 and 3 in the paper compare data traffic and average delay per vehicle across the different vehicle counts."
     ]
   }
 ]

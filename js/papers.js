@@ -23,7 +23,9 @@ function valid(items) {
       !/^[a-z0-9-]{1,85}$/.test(p.id) ||
       typeof p.venue !== 'string' ||
       !p.venue.trim() ||
+      (p.venueEn != null && (typeof p.venueEn !== 'string' || !p.venueEn.trim())) ||
       (p.date != null && typeof p.date !== 'string') ||
+      (p.month != null && (p.date || typeof p.month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(p.month))) ||
       (p.link != null && typeof p.link !== 'string') ||
       (p.date && !/^\d{4}-\d\d-\d\d$/.test(p.date)) ||
       (p.link && !cleanURL(p.link)) ||
@@ -127,10 +129,12 @@ function chart(c, en) {
 
 function venue(p, en, className) {
   const info = make('div', className);
-  info.append(make('strong', '', p.venue), make('span', 'status', tr(p.status, en)));
-  if (p.date) {
-    const date = make('time', '', p.date.replaceAll('-', '.'));
-    date.dateTime = p.date;
+  const name = en && p.venueEn ? p.venueEn : p.venue;
+  info.append(make('strong', '', name), make('span', 'status', tr(p.status, en)));
+  const published = p.date || p.month;
+  if (published) {
+    const date = make('time', '', published.replaceAll('-', '.'));
+    date.dateTime = published;
     info.append(date);
   }
   return info;
@@ -213,7 +217,7 @@ function render(list, items, en) {
     box.append(heading);
     if (tr(p.summary, en)) box.append(make('p', '', tr(p.summary, en)));
     const actions = make('div', 'paperActions');
-    const readMore = make('span', 'readMore', p.chart
+    const readMore = make('span', 'readMore', p.chart || tr(p.results, en)
       ? (en ? 'View study and results' : '연구 과정과 결과 보기')
       : (en ? 'View study design' : '실험 설계 보기'));
     readMore.setAttribute('aria-hidden', 'true');
