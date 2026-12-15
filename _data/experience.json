@@ -6,8 +6,12 @@
       "en": "Ymatics · AI Research Intern"
     },
     "description": {
-      "ko": "긴급신고 대화로 KcELECTRA를 학습시키고 모델이 자주 혼동하는 사건 유형을 살폈습니다. 실내 영상에서는 COLMAP이 카메라 위치를 추정하지 못하는 장면과 같은 물체의 추적 ID가 바뀌는 원인을 분석했습니다.",
-      "en": "I trained a KcELECTRA model on Korean emergency calls and reviewed the incident types it confused. I also investigated why camera registration failed in COLMAP and why tracked objects changed IDs across frames."
+      "ko": "긴급신고 대화로 사건 유형을 분류하는 KcELECTRA를 학습시켰습니다. 오분류된 대화를 살펴보며 모델이 자주 혼동하는 사건 유형을 정리했습니다.",
+      "en": "I fine-tuned KcELECTRA to classify emergency calls and reviewed misclassified conversations to identify the incident types the model confused."
+    },
+    "vision": {
+      "ko": "실내 영상을 3D로 복원하면서 COLMAP이 카메라 위치를 찾지 못한 장면을 분석했습니다. 객체 추적에서는 같은 물체에 다른 ID가 붙는 구간을 조사했습니다.",
+      "en": "I investigated frames where COLMAP failed to recover camera poses in indoor scenes. I also traced ID switches when tracking objects across frames."
     }
   },
   {
@@ -17,8 +21,8 @@
       "en": "DATA-UX Lab · Undergraduate Researcher"
     },
     "description": {
-      "ko": "레시피 챗봇에 키워드 검색과 벡터 검색을 함께 적용했습니다. 검색 결과의 순위를 다시 매기고 FastAPI로 답변을 제공한 뒤, 사용자의 평가와 자동 평가 결과를 비교했습니다.",
-      "en": "For a Korean recipe chatbot, I combined keyword and vector search, reranked the results and served answers through FastAPI. I then compared automated scores with user feedback."
+      "ko": "한국어 레시피 검색에 BM25와 벡터 검색을 함께 쓰고, 질문과 문서를 다시 비교해 순위를 매겼습니다. FastAPI로 답변을 제공하고 사용자 평가와 RAGAS 점수를 비교했습니다.",
+      "en": "I combined BM25 with vector search for Korean recipes, reranked the results and served answers through FastAPI. I compared user ratings with RAGAS scores."
     }
   },
   {
@@ -28,8 +32,8 @@
       "en": "Kongju National University · Infrared vision"
     },
     "description": {
-      "ko": "순찰 드론의 적외선 카메라 영상에서 열원을 찾는 알고리즘을 Python으로 구현하는 작업에 참여했습니다.",
-      "en": "I helped develop Python code to detect heat signatures in infrared images from a patrol drone."
+      "ko": "드론의 적외선 영상에서 열원을 찾는 알고리즘을 Python으로 구현하는 작업에 참여했습니다.",
+      "en": "I helped implement heat source detection in Python for infrared footage from a drone."
     }
   },
   {
@@ -39,8 +43,8 @@
       "en": "Kongju National University · Vehicular networks"
     },
     "description": {
-      "ko": "C++과 ns-3 시뮬레이터로 차량 간 네트워크에서 긴급 메시지가 전파되는 방식을 평가했습니다.",
-      "en": "I used C++ and the ns-3 simulator to evaluate how emergency messages spread across a vehicular ad hoc network."
+      "ko": "차량 한 대가 보낸 긴급 메시지가 주변 차량으로 어떻게 퍼지는지 C++과 ns-3로 시뮬레이션했습니다.",
+      "en": "I used C++ and ns-3 to simulate how an emergency message from one vehicle reached nearby vehicles."
     }
   }
 ]

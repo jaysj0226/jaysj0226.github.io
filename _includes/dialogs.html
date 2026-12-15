@@ -1,12 +1,9 @@
 <dialog id="project" aria-labelledby="projectName">
-  <button type="button" class="icon" id="closeBtn" aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
-  <canvas id="fullArt" width="200" height="100" aria-hidden="true"></canvas>
-  <div class="detail">
-    <h2 id="projectName"></h2>
-    <div class="tags"></div>
-    <div id="details"></div>
-    <a class="primary pill" target="_blank" rel="noopener" id="source"><svg aria-hidden="true"><use href="#gh"/></svg><span data-en="View on GitHub">GitHub에서 보기</span></a>
+  <div id="projectBar">
+    <button id="projectCopy"><svg aria-hidden="true"><use href="#copyIcon"/></svg><span aria-live="polite" data-en="Copy link">링크 복사</span></button>
+    <button class="icon" id="closeBtn" aria-label="닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
   </div>
+  <div class="detail" id="details"></div>
 </dialog>
 <dialog id="study" aria-labelledby="paperName">
   <div id="studyBar">

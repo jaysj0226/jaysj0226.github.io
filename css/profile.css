@@ -44,10 +44,10 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 
 .history {
   border-top: 1px solid var(--border);
-  margin-top: 72px;
+  margin-top: 62px;
   display: grid;
   grid-template-columns: 1.07fr 1fr;
-  gap: 8%;
+  gap: 6%;
 }
 
 .history section { padding-top: 54px; min-width: 0; }
@@ -90,11 +90,11 @@ footer .row { gap: 10px; flex-wrap: wrap; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 14px;
   flex-wrap: wrap;
   border: 1px solid var(--border);
   border-radius: var(--rad);
-  padding: 26px 34px;
+  padding: 20px 22px;
   background: var(--card);
   margin-top: 26px;
 }
@@ -197,4 +197,17 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 
 @media (max-width: 370px) {
   .contact { font-size: .88rem; }
+}
+
+.credentials { min-width: 0; }
+.timeline h4 { margin: 13px 0 -2px; font-size: .935rem; color: var(--blue); }
+.timeline p { text-wrap: pretty; }
+.bio strong { line-height: 1.45; text-wrap: balance; }
+.school a { flex-flow: row wrap; gap: 6px 12px; justify-content: center; }
+.school h3 { font-size: 1.14rem; }
+@media (min-width: 881px) {
+  #awards { padding-top: 32px; }
+  #awards .timeline { margin-top: 21px; }
+  #awards .timeline article { padding-bottom: 19px; }
+  #awards .timeline article:last-child { padding-bottom: 0; }
 }

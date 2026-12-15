@@ -1,28 +1,26 @@
 {
   "name": "SunJae Jeong",
-  "role": "AI RESEARCH & DEVELOPMENT",
-  "intro": [
-    {
-      "ko": "국립공주대학교 컴퓨터공학과 정선재입니다.",
-      "en": "I study computer engineering at Kongju National University."
-    },
-    {
-      "ko": "한국어 자연어 처리와 RAG 평가, 컴퓨터 비전을 연구합니다.",
-      "en": "I work on Korean NLP, RAG evaluation and computer vision."
-    }
-  ],
+  "role": "APPLIED AI  ·  KOREAN NLP & RAG",
+  "education": {
+    "ko": "국립공주대학교 컴퓨터공학과 · 2027.02 졸업 예정",
+    "en": "Computer Engineering, Kongju National University · Feb 2027 (expected)"
+  },
+  "intro": {
+    "ko": "레시피 챗봇의 검색 기능을 만들었습니다. 답변 180개를 놓고 자동 평가와 사용자 판단이 어디서 엇갈리는지 살폈습니다.",
+    "en": "I built the search system for a Korean recipe chatbot and compared automated scores with user ratings across 180 answers."
+  },
   "greeting": {
-    "ko": "정선재입니다.",
-    "en": "I’m SunJae Jeong."
+    "ko": "“두부조림이랑 두부구이 중에 뭐가 더 쉬워요?”",
+    "en": "“Which is easier to cook, braised tofu or pan-fried tofu?”"
   },
   "about": [
     {
-      "ko": "저는 모델이 어떤 과정을 거쳐 답을 내놓는지 들여다보는 걸 좋아합니다. 레시피 챗봇을 만들 때는 같은 재료를 물어봐도 조리법과 보관법, 대체 재료에 따라 어떤 정보를 찾아야 하는지 고민했습니다.",
-      "en": "I like tracing how a system gets to an answer. For my recipe chatbot, I looked at how the same ingredient can lead to a question about cooking, storage or substitutions, and how that changes what to retrieve."
+      "ko": "레시피 챗봇을 평가할 때 유독 눈에 들어온 질문입니다. 챗봇은 두 요리의 차이를 잘 짚었는데, 사람들은 따라 하기 어렵다고 했습니다. 막상 제가 처음 요리하는 사람이라 생각하고 읽어 보니, 어느 쪽을 골라서 무엇부터 하면 좋을지 알기 어려웠습니다.",
+      "en": "This question stuck with me while I was evaluating a recipe chatbot. The answer made a fair comparison, yet people found it hard to follow. Reading it as a beginner, I could see why. I still had to decide which dish to make and what to do first."
     },
     {
-      "ko": "카메라와 센서로 주변 환경을 읽는 일에도 관심이 있습니다. EasyRep에서는 사육장별 온습도와 센서 이상을 한눈에 확인할 수 있는 관리 화면을 만들었습니다.",
-      "en": "I also work with data from cameras and sensors. For EasyRep, I built a portal that lets people check enclosure conditions and see when a sensor stops reporting."
+      "ko": "사육장 관리 화면을 만들 때도 비슷한 고민을 했습니다. 온도 칸이 비어 있으면 센서부터 살펴야 할지, 사육장 연결을 확인해야 할지 모릅니다. 그래서 센서 하나가 끊겼을 때는 그 센서의 이름을, 사육장 전체에서 값이 오지 않을 때는 ‘측정 없음’을 표시했습니다.",
+      "en": "I ran into a similar question while building EasyRep. A blank temperature field left me wondering whether to check one sensor or the whole enclosure. The portal now names the disconnected sensor and shows “No readings” when the entire enclosure goes quiet."
     }
   ],
   "email": "samuel62b3221@gmail.com"

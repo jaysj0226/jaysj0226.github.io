@@ -1,0 +1,42 @@
+<figure class="forecastSplit">
+  <figcaption data-en="Monthly sales in the demo (units)">가상 데이터의 월별 판매량 (개)</figcaption>
+  <div class="forecastKey">
+    <span data-en="Training · Jan 2021 – Jun 2023">학습 · 2021.01–2023.06</span>
+    <span data-en="Holdout · Jul–Dec 2023">평가 · 2023.07–12</span>
+  </div>
+  <div class="forecastGraph" aria-hidden="true">
+    <div><span>300</span><span>250</span><span>200</span><span>150</span></div>
+    <svg viewBox="0 0 360 150" preserveAspectRatio="none">
+      <rect x="300" y="0" width="60" height="150" />
+      <path d="M0 0H360 M0 50H360 M0 100H360 M0 150H360 M120 0V150 M240 0V150" />
+      <path class="forecastCut" d="M300 0V150" />
+      <polyline points="5,98 15,91 25,64 35,56 45,82 55,85 65,87 75,104 85,110 95,119 105,99 115,87 125,75 135,50 145,42 155,47 165,39 175,59 185,57 195,77 205,87 215,93 225,72 235,70 245,55 255,38 265,18 275,13 285,15 295,24 305,23 315,56 325,66 335,71 345,53 355,36" />
+    </svg>
+    <div><span>2021</span><span>2022</span><span>2023</span></div>
+  </div>
+  <div class="forecastNote" data-en="I trained all three models on the first 30 months of synthetic sales. For July through December 2023, I compared each forecast with the figures shown here.">세 모델 모두 2023년 6월까지 30개월치로 학습했습니다. 7월부터 12월까지는 각 모델의 예측이 그래프에 표시된 수량과 얼마나 차이 나는지 비교했습니다.</div>
+  <details>
+    <summary data-en="Monthly figures">월별 수치 보기</summary>
+    <table>
+      <caption data-en="Synthetic sales by month (units)">월별 가상 판매량 (개)</caption>
+      <thead>
+        <tr><th scope="col" data-en="Month">월</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row" data-en="Jan">1월</th><td>202</td><td>225</td><td>245</td></tr>
+        <tr><th scope="row" data-en="Feb">2월</th><td>209</td><td>250</td><td>262</td></tr>
+        <tr><th scope="row" data-en="Mar">3월</th><td>236</td><td>258</td><td>282</td></tr>
+        <tr><th scope="row" data-en="Apr">4월</th><td>244</td><td>253</td><td>287</td></tr>
+        <tr><th scope="row" data-en="May">5월</th><td>218</td><td>261</td><td>285</td></tr>
+        <tr><th scope="row" data-en="Jun">6월</th><td>215</td><td>241</td><td>276</td></tr>
+        <tr><th scope="row" data-en="Jul">7월</th><td>213</td><td>243</td><td>277</td></tr>
+        <tr><th scope="row" data-en="Aug">8월</th><td>196</td><td>223</td><td>244</td></tr>
+        <tr><th scope="row" data-en="Sep">9월</th><td>190</td><td>213</td><td>234</td></tr>
+        <tr><th scope="row" data-en="Oct">10월</th><td>181</td><td>207</td><td>229</td></tr>
+        <tr><th scope="row" data-en="Nov">11월</th><td>201</td><td>228</td><td>247</td></tr>
+        <tr><th scope="row" data-en="Dec">12월</th><td>213</td><td>230</td><td>264</td></tr>
+      </tbody>
+    </table>
+    <a href="https://github.com/jaysj0226/Predicting-Demand-Model/blob/main/forecast/sales.py" target="_blank" rel="noopener noreferrer" data-en="How the demo data is generated">가상 데이터 생성 코드</a>
+  </details>
+</figure>

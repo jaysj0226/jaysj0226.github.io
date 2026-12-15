@@ -2,7 +2,7 @@
   isolation: isolate;
   position: relative;
   background: var(--sky);
-  height: clamp(565px, 44vw, 670px);
+  min-height: clamp(515px, 39vw, 635px);
   overflow: hidden;
 }
 
@@ -15,7 +15,7 @@
 }
 
 header {
-  height: 92px;
+  height: 82px;
   position: relative;
   z-index: 1;
 }
@@ -62,9 +62,8 @@ nav {
 }
 
 .intro {
-  position: absolute;
-  top: 47%;
-  transform: translateY(-50%);
+  padding: clamp(38px, 3.6vw, 65px) 0 112px;
+  width: min(48vw, 570px);
   pointer-events: none;
 }
 
@@ -76,7 +75,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 10px;
-  letter-spacing: .075em;
+  letter-spacing: .055em;
   font-size: 1rem;
   color: #174f7e;
 }
@@ -92,26 +91,31 @@ nav {
 }
 
 h1 {
-  font-size: clamp(3.8rem, 6vw, 5.6rem);
-  line-height: 1.1;
+  font-size: clamp(3.35rem, 5.25vw, 5.25rem);
+  line-height: 1.22;
   font-weight: 800;
-  letter-spacing: -.072em;
-  margin: 12px 0 17px;
+  letter-spacing: -.04em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  margin: 8px 0;
 }
-
-h1 span { color: #245aaa; }
-
-[data-night] h1 span { color: #ffc86f; }
-
+h1 small { font-size: .42em; font-weight: 660; letter-spacing: -.032em; }
+:lang(en) h1 { font-size: clamp(2.5rem, 4.65vw, 4.6rem); }
+.degree { font-size: .95rem; font-weight: 550; }
 .lead {
+  margin-top: 13px;
+  max-width: 31em;
+  font-size: clamp(1.06rem, 1.32vw, 1.2rem);
+  line-height: 1.66;
+  text-wrap: pretty;
   font-weight: 500;
-  font-size: clamp(1.04rem, 1.31vw, 1.23rem);
-  line-height: 1.75;
-  letter-spacing: -.035em;
+  letter-spacing: -.025em;
 }
-
-.actions { gap: 12px; margin-top: 27px; }
-
+[data-night] .intro { text-shadow: 0 1px 5px #101f49a6; }
+[data-night] .actions { text-shadow: none; }
+.actions { gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 #navLinks {
   display: flex;
   align-items: center;
@@ -121,13 +125,13 @@ h1 span { color: #245aaa; }
 #menuBtn { display: none; }
 
 @media (min-width: 1800px) {
-  .hero { height: 730px; }
+  .hero { min-height: 695px; }
 }
 
 @media (max-width: 1120px) {
   nav { gap: 18px; }
 
-  .intro { top: 46%; }
+  .intro { width: 50vw; }
 
   .lead { max-width: 49vw; }
 
@@ -136,18 +140,17 @@ h1 span { color: #245aaa; }
   .langs { padding-left: 16px; }
 }
 
-@media (max-width: 900px) {
-  h1 { font-size: 7vw; }
-
-  .hero { height: 530px; }
-
-  .lead { font-size: 1rem; max-width: 43vw; }
-
-  .lead br { display: none; }
-
-  .intro { top: 48%; }
-
-  header { height: 80px; }
+@media (min-width: 721px) and (max-width: 960px) {
+  .hero { min-height: 515px; }
+  .intro { width: 47vw; padding: 34px 0 108px; }
+  h1 { font-size: 6vw; gap: 10px; }
+  :lang(en) h1 { font-size: 4.95vw; }
+  .degree { font-size: .86rem; }
+  .lead { font-size: 1rem; }
+  .actions { gap: 8px; }
+  .actions .pill { padding: 0 12px; gap: 6px; font-size: .9rem; }
+  .role { font-size: .84rem; }
+  header { height: 73px; }
 }
 
 @media (max-width: 880px) {
@@ -197,65 +200,38 @@ h1 span { color: #245aaa; }
 }
 
 @media (max-width: 720px) {
-  header { height: 70px; }
-
-  nav > a { display: none; }
-
-  .tools { gap: 11px; }
-
+  .hero { min-height: 530px; }
+  header { height: 63px; }
+  .tools { gap: 9px; }
   #logo { width: 35px; height: 35px; }
-
   .brand { font-size: 1.08rem; gap: 8px; }
-
   #theme { width: 35px; height: 35px; }
-
-  .hero { height: clamp(665px, 119vw, 785px); }
-
   .intro {
-    top: 95px;
-    left: 5%;
-    width: 90%;
-    transform: none;
+    margin-inline: auto;
+    width: 100%;
+    padding: 17px 0 clamp(222px, 49vw, 294px);
     text-align: center;
   }
-
-  .intro > * { margin-left: auto; margin-right: auto; }
-
-  h1 {
-    font-size: clamp(2.7rem, 10.95vw, 4rem);
-    margin-top: 9px;
-    margin-bottom: 13px;
-  }
-
-  .role { font-size: .85rem; }
-
-  .role::before { height: 8px; width: 8px; }
-
-  .lead {
-    font-size: 1rem;
-    max-width: min(100%, 420px);
-    line-height: 1.65;
-  }
-
-  .lead br { display: initial; }
-
-  .actions { margin-top: 21px; gap: 10px; }
+  .intro > * { margin-inline: auto; }
+  .role { font-size: .79rem; }
+  .role::before { height: 7px; width: 7px; }
+  h1, :lang(en) h1 { font-size: clamp(2.5rem, 10.6vw, 3.4rem); justify-content: center; }
+  h1 small { display: none; }
+  .degree { font-size: .82rem; line-height: 1.55; text-wrap: balance; }
+  .lead { font-size: .975rem; margin-top: 12px; max-width: 420px; line-height: 1.6; text-wrap: balance; }
+  .actions { gap: 9px; margin-top: 17px; justify-content: center; }
+  .actions .pill { font-size: .89rem; padding: 0 13px; gap: 7px; }
+  .actions svg { width: 17px; height: 17px; }
 }
 
 @media (max-width: 370px) {
-  .lead { font-size: .93rem; }
-
+  .role { font-size: .73rem; }
+  .lead { font-size: .92rem; }
   .langs { gap: 2px; }
-
-  h1 { font-size: 11.4vw; }
-
   nav { gap: 4px; }
-
   .tools { gap: 6px; }
-
   .brand { gap: 3px; font-size: 1rem; }
-
   .langs button { padding: 3px; }
-
-  .actions .pill { padding: 0 10px; gap: 6px; }
+  .actions .pill { padding: 0 10px; gap: 6px; font-size: .84rem; }
+  .actions svg { display: none; }
 }

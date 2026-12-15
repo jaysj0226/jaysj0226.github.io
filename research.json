@@ -3,33 +3,49 @@
     "id": "recipe-rag",
     "venue": "Electronics",
     "date": "2026-09-17",
-    "title": [
-      "Automatic and User-Centered Evaluation of an AI-Driven Korean Recipe RAG Chatbot: Alignment, Mismatch, and Actionability",
-      ""
-    ],
     "status": [
       "게재 · 제1저자",
       "Published · First author"
+    ],
+    "title": [
+      "Automatic and User-Centered Evaluation of an AI-Driven Korean Recipe RAG Chatbot: Alignment, Mismatch, and Actionability",
+      ""
     ],
     "authors": [
       "SunJae Jeong, Youngjung Suh · 15(18), 4231",
       ""
     ],
+    "headline": [
+      "질문에 잘 맞는 레시피도 따라 하기 어려운 이유",
+      "When a relevant recipe recommendation is hard to follow"
+    ],
     "summary": [
-      "질문에 잘 맞는 레시피라도 사용자가 실제로 따라 할 수 있을까요? 요리 질문 60개에 대한 답변 180개를 자동 평가와 사용자 평가로 비교했습니다.",
-      "Does an answer that matches a recipe question actually help someone cook? We compared automated scores and user ratings for 180 answers to 60 questions."
-    ],
-    "background": [
-      "두부조림과 두부구이 중 무엇이 더 쉬운지 물었을 때, 두 요리를 정확히 설명해도 어떤 요리를 고를지 결정하기 어려울 수 있습니다. 이처럼 답변이 질문과 관련은 있지만 실제로 도움이 되지 않는 경우를 살펴봤습니다.",
-      "When someone asks whether braised or pan-fried tofu is easier to make, a description of both dishes can still leave them undecided. We looked for responses that were relevant but hard to use."
-    ],
-    "methods": [
-      "기본형, 검색을 개선한 버전, 답변 생성에 제약을 둔 버전으로 같은 질문에 답했습니다. RAGAS의 관련성·충실도 점수를 사용자 평가와 비교하고, 선택에 도움이 되는지, 조건을 지키는지, 정보가 충분한지도 살폈습니다.",
-      "We tested a baseline RAG system, a retrieval-enhanced variant and a prompt-constrained variant on the same questions. We compared RAGAS relevancy and faithfulness with user judgments and examined decision support, constraint satisfaction and information sufficiency."
+      "관련성 점수가 있는 답변 171개 중 6개는 자동 평가 기준을 넘었지만 사용자 평가가 낮았습니다. 그중 5개가 메뉴 추천이었습니다.",
+      "Of 171 answers with a valid relevancy score, six scored high on automated relevancy but low on at least one user rating. Five were menu recommendations."
     ],
     "results": [
-      "답변 관련성 점수가 있는 171건 중 6건(3.5%)에서 자동 평가와 사용자 판단이 아래 기준으로 엇갈렸습니다. 이 중 5건은 메뉴 추천이었습니다. 추천 답변을 평가할 때는 사용자가 요리를 선택하고 따라 할 수 있는지도 함께 확인할 필요가 있습니다.",
-      "Six of 171 answers with a valid relevancy score (3.5%) met the mismatch criterion below. Five were recommendations. This suggests checking whether a recommendation helps the user choose and carry out a recipe."
+      "요리 질문 60개에 세 버전이 답한 180건을 비교했습니다. 관련성 점수를 얻은 답변 171건 중 6건(3.5%)에서 관련성은 기준을 넘었지만 사용자 평가는 낮았습니다. 이 중 5건이 메뉴 추천이었습니다.",
+      "Three versions answered the same 60 questions. Of 180 responses, 171 had a valid relevancy score. Six (3.5%) passed the relevancy threshold but received a low user rating. Five of the six were recommendations."
+    ],
+    "example": [
+      "초보자가 만들기엔 두부조림과 두부구이 중 어느 쪽이 더 쉬울까?",
+      "Which is easier for a beginner, braised tofu or pan-fried tofu?"
+    ],
+    "exampleSource": [
+      "Electronics 표 9 · Q057-E2 요약",
+      "Electronics, Table 9 · Q057-E2, paraphrased"
+    ],
+    "background": [
+      "챗봇은 두 요리의 난이도를 비교했지만 초보자가 따라 할 단계를 충분히 설명하지 않았습니다. RAGAS의 답변 관련성은 0.552였고, 사용자가 매긴 실행 가능성은 5점 만점에 2.33점이었습니다. 두 점수의 척도는 다릅니다.",
+      "The answer compared the two dishes but left out steps a beginner would need. RAGAS scored answer relevancy at 0.552. Users rated actionability at 2.33 out of 5. The two scores use different scales."
+    ],
+    "methods": [
+      "KCC에서는 챗봇 버전별 순위를 비교했습니다. 이 연구에서는 기본형, 검색 개선형, 답변 작성 규칙을 추가한 버전의 답변을 한 건씩 살펴봤습니다. 사용자가 메뉴를 고를 근거가 있는지, 요청한 조건을 지켰는지, 필요한 정보가 충분한지 평가했습니다.",
+      "The KCC study compared how three versions ranked. Here we examined individual answers from a baseline, a version with improved retrieval and a version with additional generation rules. We checked whether each answer helped users decide, respected their constraints and gave enough information to act."
+    ],
+    "role": [
+      "챗봇 구현과 데이터 정리, 시각화를 맡고 실험 설계와 결과 분석에 참여했습니다.",
+      "I implemented the chatbot, curated the data and produced the figures. I also contributed to the study design and analysis."
     ],
     "link": "https://doi.org/10.3390/electronics15184231",
     "chart": {
@@ -38,8 +54,8 @@
         "Mismatch rate by question type"
       ],
       "note": [
-        "출처 · Electronics 표 8. 관련성 점수가 0.40을 넘고 만족도·유용성·실행 가능성 중 하나 이상이 5점 만점에 2.5점 미만인 경우입니다. 괄호는 해당 건수와 전체 응답 수입니다. 자동 평가값이 없는 9건은 제외했습니다.",
-        "Source · Electronics, Table 8. Answer Relevancy above 0.40 and a score below 2.5/5 on satisfaction, usefulness or actionability. Counts show cases out of valid responses. Nine responses lacked an automatic score."
+        "각 유형의 유효 답변 중 RAGAS 관련성이 0.40을 넘고 만족도·유용성·실행 가능성 중 하나 이상이 5점 만점에 2.5점 미만인 답변을 셌습니다. 관련성 점수가 없는 9건은 제외했습니다.",
+        "Counts show mismatches over valid responses. A mismatch required RAGAS Answer Relevancy above 0.40 and a score below 2.5 out of 5 for satisfaction, usefulness or actionability. Nine answers lacked a relevancy score."
       ],
       "unit": "%",
       "max": 6,
@@ -53,127 +69,165 @@
       "rows": [
         {
           "label": [
-            "추천 (5/96)",
-            "Recommendations (5/96)"
+            "메뉴 추천",
+            "Recommendations"
           ],
           "values": [
             5.2
+          ],
+          "counts": [
+            5,
+            96
           ]
         },
         {
           "label": [
-            "보관 (1/24)",
-            "Storage (1/24)"
+            "보관",
+            "Storage"
           ],
           "values": [
             4.2
+          ],
+          "counts": [
+            1,
+            24
           ]
         },
         {
           "label": [
-            "조리 절차 (0/30)",
-            "Procedure (0/30)"
+            "조리 절차",
+            "Procedure"
           ],
           "values": [
             0
+          ],
+          "counts": [
+            0,
+            30
           ]
         },
         {
           "label": [
-            "재료 대체 (0/12)",
-            "Substitution (0/12)"
+            "재료 대체",
+            "Substitution"
           ],
           "values": [
             0
+          ],
+          "counts": [
+            0,
+            12
           ]
         },
         {
           "label": [
-            "분량 (0/9)",
-            "Quantity (0/9)"
+            "분량",
+            "Quantity"
           ],
           "values": [
             0
+          ],
+          "counts": [
+            0,
+            9
           ]
         }
+      ],
+      "source": [
+        "Electronics 표 8 · 답변 171건",
+        "Electronics, Table 8 · 171 responses"
       ]
-    }
+    },
+    "project": "recipe-chatbot"
   },
   {
     "id": "bigcomp-2027",
     "venue": "IEEE BigComp 2027",
     "date": "",
-    "title": [
-      "Evaluating Pairwise Score Consistency for Korean Profanity Span Extraction under Obfuscation",
-      ""
-    ],
     "status": [
       "포스터 채택",
       "Poster accepted"
+    ],
+    "title": [
+      "Evaluating Pairwise Score Consistency for Korean Profanity Span Extraction under Obfuscation",
+      ""
     ],
     "authors": [
       "",
       ""
     ],
+    "headline": [
+      "표기를 바꾼 한국어 욕설의 시작과 끝 찾기",
+      "Detecting the boundaries of disguised Korean profanity"
+    ],
     "summary": [
-      "철자나 띄어쓰기를 바꿔 쓴 한국어 욕설도 모델이 문장 안에서 정확히 어디서 시작하고 끝나는지 찾을 수 있는지 연구했습니다.",
-      "We studied how accurately a model can locate the boundaries of Korean profanity when spelling or spacing changes."
-    ],
-    "background": [
-      "자음만 쓰거나 글자 사이에 기호를 넣으면 같은 표현이라도 모델의 예측이 달라질 수 있습니다. 원문과 변형문에서 같은 뜻을 가진 구간에 비슷한 점수를 주도록 학습시키면 검출이 더 정확해지는지 살펴봤습니다.",
-      "Initial consonants, spacing and inserted symbols can change the scores a detector assigns to the same expression. We tested whether encouraging similar scores on matching spans helps recover their exact boundaries."
-    ],
-    "methods": [
-      "문자 단위 언어 모델 CANINE-C와 GlobalPointer로 욕설의 시작과 끝을 찾았습니다. 기본 모델과 원문·변형문의 대응 구간에 비슷한 점수를 주도록 학습한 모델을 같은 데이터로 비교했습니다. 각 모델을 서로 다른 난수 시드로 세 번씩 학습한 뒤, 두 평가 집합에서 시작과 끝이 모두 일치할 때만 정답으로 인정했습니다.",
-      "We used CANINE-C and GlobalPointer to locate the start and end of each span. We compared a baseline with a model trained to assign similar scores to matching spans in original and altered text. Both used the same training data. We trained each model with three random seeds and evaluated exact boundary matches on two test sets."
+      "원문과 변형문에서 같은 표현에 비슷한 점수를 주도록 모델을 학습시켰습니다. 두 평가 집합에서 시작과 끝을 모두 맞힌 경우만 정답으로 인정했습니다.",
+      "We trained a model to assign similar scores to matching spans in original and altered text. A prediction counted only when both boundaries matched."
     ],
     "results": [
       "",
       ""
     ],
-    "link": ""
+    "background": [
+      "자음만 쓰거나 글자 사이에 기호를 넣으면 같은 표현도 길이와 위치가 달라집니다. 댓글에서 해당 표현만 가리려면 원문에서 어디부터 어디까지인지 찾아야 합니다.",
+      "Using initials or inserting symbols changes the length and location of a phrase. To mask only the offending text, a filter needs to recover its precise boundaries in the original comment."
+    ],
+    "methods": [
+      "문자 단위 모델 CANINE-C와 GlobalPointer로 구간의 시작과 끝을 예측했습니다. 같은 학습 데이터로 기본 모델과 원문·변형문의 대응 구간에 비슷한 점수를 주도록 학습한 모델을 비교했습니다. 각 모델을 서로 다른 난수 시드로 세 번씩 학습하고 두 평가 집합에서 구간이 정확히 일치하는지 확인했습니다.",
+      "We used CANINE-C and GlobalPointer to predict span boundaries. We compared a baseline with a model trained to give similar scores to corresponding spans in the original and altered text. Both models used the same training data, three random seeds each and exact boundary matching on two test sets."
+    ],
+    "link": "",
+    "project": "cheongmaru"
   },
   {
     "id": "kcc-2026",
     "venue": "KCC 2026",
     "date": "2026-06-24",
-    "title": [
-      "한국어 레시피 챗봇에서 RAGAS와 사용자 평가의 불일치 분석",
-      "Analyzing the Mismatch Between RAGAS and User Evaluation in a Korean Recipe Chatbot"
-    ],
     "status": [
       "포스터 발표",
       "Poster presented"
+    ],
+    "title": [
+      "한국어 레시피 챗봇에서 RAGAS와 사용자 평가의 불일치 분석",
+      "Analyzing the Mismatch Between RAGAS and User Evaluation in a Korean Recipe Chatbot"
     ],
     "authors": [
       "정선재, 서영정 · 한국컴퓨터종합학술대회",
       "Sunjae Jeong, Youngjung Suh · Korea Computer Congress"
     ],
+    "headline": [
+      "평가 기준에 따라 달라진 레시피 챗봇의 순위",
+      "How the recipe chatbot rankings changed with the metric"
+    ],
     "summary": [
-      "레시피 챗봇의 검색과 답변 생성 방식을 차례로 바꾸면서 자동 평가 점수와 사용자가 매긴 순위가 같은지 확인했습니다.",
-      "We tested whether automated scores and user ratings ranked three versions of a recipe chatbot in the same order."
-    ],
-    "background": [
-      "레시피에 근거해 답하는 능력이 좋아지면 사용자가 느끼는 정확성도 함께 높아질까요? 검색을 바꾼 경우와 답변 작성 규칙을 바꾼 경우를 나눠 비교했습니다.",
-      "When a chatbot relies more closely on retrieved recipes, do users also find its answers more accurate? We separated changes to retrieval from changes to generation rules."
-    ],
-    "methods": [
-      "기본형 V10, 검색을 개선한 V11, 여기에 답변 작성 규칙을 추가한 V12를 16명이 버전 이름을 모른 채 평가했습니다. 별도 실험에서는 고정된 37개 답변을 10명이 평가하고 RAGAS 점수와 만족도의 상관관계를 구했습니다.",
-      "Sixteen participants rated three anonymized versions. V10 was the baseline, V11 changed retrieval, and V12 added generation rules to V11. In a separate experiment, ten people evaluated 37 fixed answers so we could compare satisfaction with RAGAS scores."
+      "검색 근거에 가장 충실한 버전은 V12였습니다. 16명이 참여한 블라인드 평가에서는 검색을 개선한 V11의 평균 정확성과 관련성이 가장 높았습니다.",
+      "V12 scored highest for faithfulness to retrieved evidence. In a blind comparison, 16 users gave V11 the highest average scores for accuracy and relevance."
     ],
     "results": [
-      "검색 근거에 대한 충실도는 V12가 0.9054로 가장 높았고, 사용자가 매긴 정확성과 관련성은 V11이 가장 높았습니다. 두 번째 실험에서 만족도와의 피어슨 상관계수는 답변 관련성 0.129, 충실도 0.026으로 모두 통계적으로 유의하지 않았습니다.",
-      "V12 had the highest faithfulness score (0.9054), while V11 led on user-rated accuracy and relevance. In the second experiment, neither answer relevancy (Pearson r = 0.129) nor faithfulness (r = 0.026) correlated significantly with satisfaction."
+      "검색을 개선한 V11은 사용자 평가에서 관련성 3.909점, 정확성 3.879점으로 두 항목 모두 가장 높았습니다. 반면 답변 작성 규칙을 추가한 V12는 검색 근거에 대한 충실도가 0.9054로 가장 높았습니다.",
+      "V11, which improved retrieval, had the highest average user ratings for relevance (3.909) and accuracy (3.879). V12 added generation rules and scored highest for faithfulness to retrieved evidence (0.9054)."
+    ],
+    "backgroundTitle": [
+      "자동 평가와 사용자 만족도",
+      "Automated scores and user satisfaction"
+    ],
+    "background": [
+      "별도 실험에서 10명이 같은 답변 37개를 평가했습니다. 사용자 만족도와 자동 평가 점수의 피어슨 상관계수는 답변 관련성 0.129, 충실도 0.026이었습니다. 두 상관관계 모두 통계적으로 유의하지 않았습니다.",
+      "In a separate experiment, ten people rated 37 fixed answers. Pearson correlations with user satisfaction were 0.129 for answer relevancy and 0.026 for faithfulness. Neither was statistically significant."
+    ],
+    "methods": [
+      "16명이 버전 이름을 보지 않고 기본형 V10, 검색을 개선한 V11, V11에 답변 작성 규칙을 더한 V12를 평가했습니다. 세 버전의 사용자 평가 순위를 RAGAS 점수 순위와 비교했습니다.",
+      "Sixteen participants rated answers without seeing version names. We compared their rankings of the baseline (V10), improved retrieval (V11) and added generation rules (V12) with rankings from RAGAS."
     ],
     "link": "",
     "chart": {
       "title": [
-        "버전별 사용자 평가",
-        "User ratings by version"
+        "챗봇 버전별 사용자 평가",
+        "User ratings by chatbot version"
       ],
       "note": [
-        "출처 · KCC 2026 발표 논문 표 3. 블라인드 평가에 참여한 16명이 5점 척도로 매긴 평균입니다. 그래프는 0부터 5까지 표시합니다.",
-        "Source · KCC 2026, Table 3. Mean user ratings from the blind comparison with 16 participants, displayed on a 0–5 axis."
+        "16명이 5점 척도로 매긴 평균입니다. 두 항목 모두 0부터 5까지 같은 축으로 표시했습니다.",
+        "Mean ratings from 16 participants on a five-point scale. Both measures share a zero-to-five axis."
       ],
       "unit": "",
       "max": 5,
@@ -219,7 +273,12 @@
             3.438
           ]
         }
+      ],
+      "source": [
+        "KCC 2026 발표 논문 표 3 · 참여자 16명",
+        "KCC 2026, Table 3 · 16 participants"
       ]
-    }
+    },
+    "project": "recipe-chatbot"
   }
 ]

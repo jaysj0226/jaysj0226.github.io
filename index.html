@@ -6,8 +6,8 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SunJae Jeong · 정선재 — AI Research &amp; Development</title>
-  <meta name="description" content="국립공주대학교 컴퓨터공학과 정선재의 연구와 개발 기록. 한국어 자연어 처리, 검색 증강 생성 평가, 컴퓨터 비전 연구와 프로젝트를 소개합니다.">
+  <title>정선재 · SunJae Jeong | Korean NLP &amp; RAG</title>
+  <meta name="description" content="정선재의 한국어 레시피 검색과 사용자 평가, 댓글 속 유해 표현 탐지, 스마트 사육장 개발 기록. 구현 코드와 실험 결과를 함께 볼 수 있습니다.">
   <meta name="theme-color" content="#99d9ff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23243857' d='M3 2h10v2h2v9H1V4h2z'/%3E%3Cpath fill='%239be571' d='M4 3h8v2h2v7H2V5h2z'/%3E%3Cpath fill='%23243857' d='M4 6h2v3H4zm6 0h2v3h-2zM6 10h4v1H6z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./css/base.css">
@@ -16,18 +16,23 @@ layout: null
   <link rel="stylesheet" href="./css/projects.css">
   <link rel="stylesheet" href="./css/profile.css">
   <link rel="stylesheet" href="./css/research.css">
+  <link rel="stylesheet" href="./css/forecast.css">
+  <link rel="stylesheet" href="./css/apps.css">
+  <link rel="stylesheet" href="./css/humidity.css">
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
   {% include icons.html %}
   {% include home.html %}
   <main class="wrap">
-    {% include research.html %}
     {% include projects.html %}
-    {% include education.html %}
+    {% include research.html %}
     <div class="history">
-      {% include timeline.html key="experience" heading="Experience" entries=site.data.experience %}
-      {% include timeline.html key="awards" heading="Awards" entries=site.data.awards %}
+      {% include timeline.html key="experience" heading="Experience" ko="경력" entries=site.data.experience %}
+      <div class="credentials">
+        {% include education.html %}
+        {% include timeline.html key="awards" heading="Awards" ko="수상" entries=site.data.awards %}
+      </div>
     </div>
     {% include about.html %}
   </main>
