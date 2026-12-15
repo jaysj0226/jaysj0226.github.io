@@ -1,29 +1,24 @@
 #about {
-  display: grid;
-  grid-template-columns: 1fr 1.65fr;
-  gap: 30px;
-  align-items: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 26px;
   border-top: 1px solid var(--border);
-  margin-top: 75px;
-  padding: 56px 0 70px;
+  margin-top: 56px;
+  padding: 26px 0;
 }
 
-.bio {
-  font-size: 1.08rem;
-  line-height: 1.8;
-  max-width: 640px;
-  text-wrap: pretty;
-}
-
-.bio p + p { margin-top: 12px; }
+#aboutTitle { font-size: 1.3rem; gap: 10px; }
+#aboutIcon { width: 26px; height: 26px; }
 
 .contact {
-  gap: 22px;
+  gap: 6px 24px;
   flex-wrap: wrap;
   font-weight: 650;
-  font-size: 1rem;
-  margin-top: 22px;
 }
+
+.contact a { display: inline-flex; align-items: center; min-height: 40px; }
 
 .contact svg, footer svg { margin-right: .35rem; }
 
@@ -79,6 +74,18 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 .timeline h3 { margin-top: 5px; font-size: 1.19rem; }
 
 .timeline p { margin-top: 6px; }
+
+.earlierResearch { margin-top: 22px; border-top: 1px solid var(--border); }
+
+.earlierResearch summary {
+  padding: 12px 0 12px 4px;
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.earlierResearch summary:focus-visible { outline: 3px solid #db6b25; outline-offset: 2px; }
+.earlierResearch .timeline { margin-top: 10px; }
 
 .school {
   display: flex;
@@ -152,15 +159,12 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 
 @media (max-width: 720px) {
   #about {
-    grid-template-columns: 1fr;
-    margin-top: 44px;
-    padding: 39px 0 45px;
-    gap: 23px;
+    margin-top: 40px;
+    padding: 22px 0;
+    gap: 10px;
   }
 
-  .bio { font-size: 1rem; }
-
-  .contact { gap: 14px; font-size: .95rem; }
+  .contact { width: 100%; gap: 4px 18px; font-size: .95rem; }
 
   .school {
     margin-top: 20px;
