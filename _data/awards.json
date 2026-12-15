@@ -7,8 +7,8 @@
       "en": "KDCS Undergraduate Paper Competition · Bronze"
     },
     "description": {
-      "ko": "지정학적 충격에 미국 업종별 ETF가 어떻게 반응하는지 분석한 공동 논문으로 수상했습니다. 벡터자기회귀 모형과 회귀분석을 맡았습니다.",
-      "en": "I coauthored a study on how US sector ETFs responded to geopolitical shocks, using vector autoregression and regression analysis."
+      "ko": "지정학적 충격에 따른 미국 업종별 ETF의 반응을 공동 연구했습니다. 벡터자기회귀 모형과 회귀분석을 맡았습니다.",
+      "en": "I used vector autoregression and regression analysis in a joint study of how U.S. sector ETFs responded to geopolitical shocks."
     }
   },
   {
@@ -19,8 +19,8 @@
       "en": "ILRC Logistics Robot Competition · Excellence Award"
     },
     "description": {
-      "ko": "로봇이 화물의 색상을 확인하고 순서대로 하역·이송하도록 제어하는 부분을 구현했습니다. 팀으로 대구테크노파크원장상을 받았습니다.",
-      "en": "Our team received the Daegu TechnoPark President’s Award. I implemented cargo color recognition and the sequence for unloading and moving cargo."
+      "ko": "화물의 색을 인식하고 순서에 맞춰 하역과 이송을 제어하는 코드를 작성했습니다. 팀으로 대구테크노파크원장상을 받았습니다.",
+      "en": "I wrote the code for cargo color recognition and the unloading and transport sequence. Our team received the Daegu TechnoPark President’s Award."
     }
   },
   {
@@ -31,19 +31,19 @@
       "en": "Kongju National University · Capstone Excellence Award"
     },
     "description": {
-      "ko": "청마루 팀에서 한국어 욕설을 분류하고 문장 안에서 해당 표현의 위치를 찾는 모델을 개발했습니다.",
-      "en": "Our team won for Cheongmaru. I worked on the models that classify Korean profanity and locate it within a sentence."
+      "ko": "청마루 팀에서 한국어 댓글의 욕설을 분류하고, 문장 안에서 가릴 구간을 찾는 모델을 개발했습니다.",
+      "en": "On the Cheongmaru team, I worked on models that classify profanity and locate the text to mask in Korean comments."
     }
   },
   {
     "date": "2023.02 · 2025.08 · 2026.02",
     "title": {
-      "ko": "성적우수장학금",
+      "ko": "국립공주대학교 성적우수장학금",
       "en": "Academic Excellence Scholarship"
     },
     "description": {
-      "ko": "국립공주대학교에서 받았습니다.",
-      "en": "Kongju National University · Three awards"
+      "ko": "컴퓨터공학과 재학 중 세 차례 받았습니다.",
+      "en": "Awarded three times at Kongju National University."
     }
   }
 ]
