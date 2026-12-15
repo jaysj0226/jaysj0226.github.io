@@ -5,6 +5,9 @@
   <div class="date">{{ include.item.date | escape }}</div>
   {% endif %}
   <h3 data-en="{{ include.item.title.en | escape }}">{{ include.item.title.ko | escape }}</h3>
+  {% if include.item.affiliation %}
+  <div class="affiliation" data-en="{{ include.item.affiliation.en | escape }}">{{ include.item.affiliation.ko | escape }}</div>
+  {% endif %}
   {% if include.item.vision %}<h4 data-en="Language">자연어 처리</h4>{% endif %}
   {% if include.item.paper %}
   <h4 data-en="{{ include.item.paper.topic.en | escape }}">{{ include.item.paper.topic.ko | escape }}</h4>
