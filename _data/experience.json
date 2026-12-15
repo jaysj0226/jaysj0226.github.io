@@ -21,8 +21,8 @@
       "en": "Undergraduate Researcher at DATA-UX Lab"
     },
     "description": {
-      "ko": "한국어 레시피 검색에 BM25와 벡터 검색을 함께 쓰고, 질문과 문서를 다시 비교해 순위를 매겼습니다. FastAPI로 답변을 제공하고 사용자 평가와 RAGAS 점수를 비교했습니다.",
-      "en": "I combined BM25 with vector search for Korean recipes, reranked the results and served answers through FastAPI. I compared user ratings with RAGAS scores."
+      "ko": "한국어 레시피 챗봇의 검색 기능을 개발하고 자동 평가와 사용자 평가가 엇갈린 답변을 분석했습니다.",
+      "en": "I built the search feature for a Korean recipe chatbot and analyzed answers where automated scores and user ratings disagreed."
     }
   },
   {
@@ -34,7 +34,8 @@
     "description": {
       "ko": "드론의 적외선 영상에서 열원을 찾는 알고리즘을 Python으로 구현하는 작업에 참여했습니다.",
       "en": "I helped implement heat source detection in Python for infrared footage from a drone."
-    }
+    },
+    "earlier": true
   },
   {
     "date": "2022.01 – 2022.06",
@@ -45,6 +46,7 @@
     "description": {
       "ko": "차량 한 대가 보낸 긴급 메시지가 주변 차량으로 어떻게 퍼지는지 C++과 ns-3로 시뮬레이션했습니다.",
       "en": "I used C++ and ns-3 to simulate how an emergency message from one vehicle reached nearby vehicles."
-    }
+    },
+    "earlier": true
   }
 ]
