@@ -75,7 +75,7 @@ $('#theme').onclick = () => {
 };
 
 icons();
-initProjects();
 language(restore('lang') === 'en' ? 'en' : 'ko');
 theme(restore('theme') === 'night');
+initProjects();
 loadPapers();

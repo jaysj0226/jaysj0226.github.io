@@ -30,6 +30,10 @@ function valid(items) {
       !['status', 'title', 'authors', 'summary', 'background', 'methods', 'results'].every((k) =>
         pair(p[k]),
       ) ||
+      !['headline', 'example', 'exampleSource', 'backgroundTitle', 'role'].every(
+        (key) => p[key] == null || pair(p[key]),
+      ) ||
+      (p.project && !/^[a-z0-9-]+$/.test(p.project)) ||
       !tr(p.title) ||
       !tr(p.status)
     )
@@ -40,6 +44,7 @@ function valid(items) {
       (pair(c.title) &&
         tr(c.title) &&
         pair(c.note) &&
+        (c.source == null || pair(c.source)) &&
         typeof c.unit === 'string' &&
         Number.isInteger(c.digits) &&
         c.digits >= 0 &&
@@ -53,10 +58,16 @@ function valid(items) {
         c.rows.length &&
         c.rows.every(
           (row) =>
+            row != null &&
             pair(row.label) &&
             tr(row.label) &&
             Array.isArray(row.values) &&
             row.values.length === c.series.length &&
+            (row.counts == null ||
+              (Array.isArray(row.counts) && row.counts.length === 2 &&
+                row.counts.every(Number.isInteger) &&
+                row.counts[0] >= 0 && row.counts[1] > 0 && row.counts[0] <= row.counts[1] &&
+                Number((100 * row.counts[0] / row.counts[1]).toFixed(c.digits)) === row.values[0])) &&
             row.values.every((v) => Number.isFinite(v) && v >= 0 && v <= c.max),
         ))
     );
@@ -71,102 +82,129 @@ async function load() {
 }
 function chart(c, en) {
   const fig = make('figure', 'plot');
-  fig.append(make('figcaption', '', tr(c.title, en)));
-  const legend = make('div', 'keys');
-  c.series.forEach((s, i) => legend.append(make('span', 's' + i, tr(s, en))));
-  fig.append(legend);
+  const caption = make('figcaption', '', tr(c.title, en));
+  if (tr(c.source, en)) caption.append(make('small', '', tr(c.source, en)));
+  fig.append(caption);
+  // Text labels carry every value, including zeroes. The bars are decorative.
+  const rows = make('ul', 'plotRows');
+  rows.setAttribute('role', 'list');
   for (const row of c.rows) {
-    const line = make('div', 'plotRow');
-    line.append(make('strong', '', tr(row.label, en)));
+    const line = make('li', 'plotRow');
+    const label = make('strong', '', tr(row.label, en));
+    if (row.counts) label.append(make('span', 'count', row.counts.join(' / ')));
     const bars = make('div', 'bars');
     row.values.forEach((v, i) => {
       const bar = make('div', 'bar s' + i);
-      const track = make('div', 'track'),
-        fill = make('div', 'fill');
+      const track = make('div', 'track'), fill = make('div', 'fill');
+      track.setAttribute('aria-hidden', 'true');
       fill.style.width = (100 * v) / c.max + '%';
       track.append(fill);
-      const stat = make('span', 'stat', v.toFixed(c.digits) + c.unit);
-      stat.prepend(make('span', 'sr', tr(c.series[i], en) + ' '));
-      bar.append(track, stat);
+      bar.append(make('span', c.series.length > 1 ? 'metric' : 'sr', tr(c.series[i], en)),
+        track, make('span', 'stat', v.toFixed(c.digits) + c.unit));
       bars.append(bar);
     });
-    line.append(bars);
-    fig.append(line);
+    line.append(label, bars);
+    rows.append(line);
   }
-  const axis = make('div', 'plotRow axis'),
-    scale = make('div', 'scale');
-  for (const v of [0, c.max / 2, c.max]) scale.append(make('span', '', Number(v.toPrecision(8)) + c.unit));
+  const axis = make('div', 'plotRow axis'), scale = make('div', 'scale');
+  axis.setAttribute('aria-hidden', 'true');
+  const ticks = c.max === 5 ? 5 : 3;
+  for (let i = 0; i <= ticks; i++) {
+    const tick = make('span', '', Number((i * c.max / ticks).toPrecision(4)) + c.unit);
+    tick.style.left = (100 * i / ticks) + '%';
+    scale.append(tick);
+  }
   axis.append(make('span'), scale);
-  fig.append(axis);
+  if (c.series.length > 1) fig.classList.add('paired');
+  fig.append(rows, axis);
   if (tr(c.note, en)) fig.append(make('p', 'plotNote', tr(c.note, en)));
   return fig;
 }
+
+function venue(p, en, className) {
+  const info = make('div', className);
+  info.append(make('strong', '', p.venue), make('span', 'status', tr(p.status, en)));
+  if (p.date) {
+    const date = make('time', '', p.date.replaceAll('-', '.'));
+    date.dateTime = p.date;
+    info.append(date);
+  }
+  return info;
+}
+
+function original(p, en) {
+  const link = make('a', 'original', en ? 'Full paper' : '논문 원문');
+  link.href = cleanURL(p.link);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.append(make('span', 'sr', ' · ' + tr(p.title, en)));
+  return link;
+}
+
 function body(p, en = false) {
   const content = make('div', 'paperBody');
-  const meta = make('div', 'venueLine');
-  meta.append(make('b', '', p.venue), make('span', '', tr(p.status, en)));
-  if (p.date) meta.append(make('time', '', p.date.replaceAll('-', '.')));
-  content.append(meta, make('h2', 'paperTitle', tr(p.title, en)));
-  if (tr(p.authors, en)) content.append(make('p', 'authors', tr(p.authors, en)));
-  const blocks = [
-    ['background', '연구 배경', 'Background'],
-    [
-      'methods',
-      !tr(p.results, en) && !p.chart ? '방법 및 실험 설계' : '방법',
-      !tr(p.results, en) && !p.chart ? 'Methods and experimental design' : 'Methods',
-    ],
-    ['results', '실험 결과', 'Results'],
-  ];
-  if (!blocks.some(([k]) => tr(p[k], en))) content.append(make('p', '', tr(p.summary, en)));
-  for (const [key, ko, eng] of blocks) {
-    if (tr(p[key], en)) content.append(make('h3', '', en ? eng : ko), make('p', '', tr(p[key], en)));
+  content.append(venue(p, en, 'venueLine'),
+    make('h2', 'paperTitle', tr(p.headline, en) || tr(p.title, en)));
+  if (p.project) {
+    const project = make('a', 'projectRef', en ? 'View the project →' : '관련 프로젝트 보기 →');
+    project.href = '#project/' + p.project;
+    project.setAttribute('aria-haspopup', 'dialog');
+    content.append(project);
   }
+  const results = tr(p.results, en);
+  content.append(make('p', 'paperLead', results || tr(p.background, en) || tr(p.summary, en)));
   if (p.chart) content.append(chart(p.chart, en));
-  if (cleanURL(p.link)) {
-    const link = make('a', 'original', en ? 'Read original' : '논문 원문 보기');
-    link.href = cleanURL(p.link);
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    content.append(link);
+  if (tr(p.example, en)) {
+    const example = make('aside', 'paperExample');
+    example.append(make('small', '', tr(p.exampleSource, en)),
+      make('h3', '', tr(p.example, en)), make('p', '', tr(p.background, en)));
+    content.append(example);
   }
+  if (tr(p.methods, en)) {
+    const title = results ? (en ? 'Study design' : '비교 방법')
+                          : (en ? 'Methods and study design' : '연구 방법과 실험 설계');
+    content.append(make('h3', '', title), make('p', '', tr(p.methods, en)));
+  }
+  if (results && tr(p.background, en) && !tr(p.example, en)) {
+    content.append(make('h3', '', tr(p.backgroundTitle, en) || (en ? 'Background' : '연구 배경')),
+      make('p', '', tr(p.background, en)));
+  }
+  if (tr(p.role, en)) {
+    content.append(make('h3', '', en ? 'My contribution' : '제가 맡은 일'), make('p', '', tr(p.role, en)));
+  }
+  const ref = make('div', 'citation');
+  const title = make('h3', '', tr(p.title, en));
+  if (!p.title[1]) title.lang = 'en';
+  if (tr(p.headline, en)) ref.append(title);
+  if (tr(p.authors, en)) ref.append(make('p', 'authors', tr(p.authors, en)));
+  if (cleanURL(p.link)) ref.append(original(p, en));
+  if (ref.childElementCount) content.append(ref);
   return content;
 }
+
 function render(list, items, en) {
   list.replaceChildren();
   if (!items.length)
     list.append(make('p', 'notice', en ? 'No publications yet.' : '등록된 연구가 없습니다.'));
   for (const p of items) {
-    const item = make('article', 'publication'),
-      info = make('div', 'venue');
-    info.append(make('strong', '', p.venue));
-    if (p.date) {
-      const date = make('time', '', p.date.replaceAll('-', '.'));
-      date.dateTime = p.date;
-      info.append(date);
-    }
-    info.append(make('span', 'status', tr(p.status, en)));
-    const box = make('div', 'paperIntro'),
-      heading = make('h3');
-    const a = make('a', 'studyLink', tr(p.title, en));
+    const item = make('article', 'publication');
+    const box = make('div', 'paperIntro'), heading = make('h3');
+    const a = make('a', 'studyLink', tr(p.headline, en) || tr(p.title, en));
     a.href = '#paper/' + p.id;
     a.setAttribute('aria-haspopup', 'dialog');
     heading.append(a);
     box.append(heading);
-    if (tr(p.authors, en)) box.append(make('p', 'byline', tr(p.authors, en)));
     if (tr(p.summary, en)) box.append(make('p', '', tr(p.summary, en)));
     const actions = make('div', 'paperActions');
-    actions.append(make('span', 'readMore', en ? 'Study details' : '연구 자세히 보기'));
-    if (cleanURL(p.link)) {
-      const original = make('a', 'original', en ? 'Read original' : '논문 원문');
-      original.href = cleanURL(p.link);
-      original.rel = 'noopener noreferrer';
-      original.target = '_blank';
-      actions.append(original);
-    }
+    const readMore = make('span', 'readMore', p.chart
+      ? (en ? 'Results and methods' : '결과 그래프와 연구 방법')
+      : (en ? 'Study design' : '실험 설계 보기'));
+    readMore.setAttribute('aria-hidden', 'true');
+    actions.append(readMore);
+    if (cleanURL(p.link)) actions.append(original(p, en));
     box.append(actions);
-    item.append(info, box);
+    item.append(venue(p, en, 'venue'), box);
     list.append(item);
   }
 }
-
 export { load, valid, body, render };
