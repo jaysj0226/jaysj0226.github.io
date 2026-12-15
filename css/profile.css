@@ -85,7 +85,19 @@ footer .row { gap: 10px; flex-wrap: wrap; }
 }
 
 .earlierResearch summary:focus-visible { outline: 3px solid #db6b25; outline-offset: 2px; }
-.earlierResearch .timeline { margin-top: 10px; }
+.earlierResearch .timeline { margin-top: 10px; scroll-margin-top: 3.5rem; }
+.earlierResearch .timeline h4 { font-size: 1rem; margin-top: 14px; }
+.paperCredit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-top: 10px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.paperCredit .status { margin-top: 0; font-size: .82rem; padding: 2px 8px; }
+.paperCredit time { font-size: inherit; }
 
 .school {
   display: flex;

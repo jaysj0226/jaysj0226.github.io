@@ -26,26 +26,56 @@
     }
   },
   {
-    "date": "2022.09 – 2022.12",
+    "date": "2022.03 – 2022.12",
     "title": {
-      "ko": "국립공주대학교 적외선 영상 연구",
-      "en": "Infrared vision at Kongju National University"
+      "ko": "국립공주대학교 창업동아리 회장",
+      "en": "President of the Entrepreneurship Club at Kongju National University"
     },
     "description": {
-      "ko": "드론의 적외선 영상에서 열원을 찾는 알고리즘을 Python으로 구현하는 작업에 참여했습니다.",
-      "en": "I helped implement heat source detection in Python for infrared footage from a drone."
+      "ko": "영상에서 배경을 지우고 움직이는 물체만 남기는 방법을 연구했습니다. 적외선 카메라로 찍은 손 사진에서는 OpenCV로 주변과 밝기 차이가 큰 지점을 찾아 표시했습니다.",
+      "en": "We studied how to isolate moving objects by removing the background from video. In an infrared image of a hand, we used OpenCV to mark points that stood out in brightness from their surroundings."
+    },
+    "paper": {
+      "topic": {
+        "ko": "야간 순찰 드론을 위한 적외선 영상 분석",
+        "en": "Infrared imaging for nighttime drone patrols"
+      },
+      "authorship": {
+        "ko": "제1저자",
+        "en": "First author"
+      },
+      "month": "2022-07",
+      "venue": {
+        "ko": "한국콘텐츠학회 국내종합학술대회",
+        "en": "Korea Contents Association Conference"
+      }
     },
     "earlier": true
   },
   {
     "date": "2022.01 – 2022.06",
     "title": {
-      "ko": "국립공주대학교 차량 통신 연구",
-      "en": "Vehicular networks at Kongju National University"
+      "ko": "국립공주대학교 오승민 교수 연구실 학부연구생",
+      "en": "Undergraduate Researcher in Prof. Seungmin Oh’s Lab at Kongju National University"
     },
     "description": {
-      "ko": "차량 한 대가 보낸 긴급 메시지가 주변 차량으로 어떻게 퍼지는지 C++과 ns-3로 시뮬레이션했습니다.",
-      "en": "I used C++ and ns-3 to simulate how an emergency message from one vehicle reached nearby vehicles."
+      "ko": "구급차가 보낸 알림을 같은 방향으로 달리는 차들만 다시 전송하는 방식을 연구했습니다. 차량 50~200대를 가정한 모의실험에서 모든 차량이 메시지를 전달할 때보다 통신량은 40~50%, 차량당 평균 지연 시간은 50~60% 줄었습니다.",
+      "en": "In ns-3 simulations with 50 to 200 vehicles, we compared two ways to relay an ambulance’s alert. Limiting relays to vehicles heading in the same direction as the ambulance reduced traffic by 40–50% and average delay per vehicle by 50–60% compared with letting every vehicle relay it."
+    },
+    "paper": {
+      "topic": {
+        "ko": "차량 간 긴급 메시지 전송",
+        "en": "Relaying emergency alerts between vehicles"
+      },
+      "authorship": {
+        "ko": "공동저자",
+        "en": "Co-author"
+      },
+      "month": "2022-06",
+      "venue": {
+        "ko": "한국통신학회 하계종합학술발표회",
+        "en": "KICS Summer Conference"
+      }
     },
     "earlier": true
   }

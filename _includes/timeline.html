@@ -9,7 +9,7 @@
   {% if earlier.size > 0 %}
   <details class="earlierResearch">
     <summary data-en="Earlier research">이전 연구</summary>
-    <div class="timeline">
+    <div class="timeline" {% if include.key == 'experience' %}id="earlier-research"{% endif %}>
       {% for entry in earlier %}
         {% include timeline-entry.html item=entry %}
       {% endfor %}
