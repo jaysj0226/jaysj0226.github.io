@@ -1,12 +1,7 @@
 <section id="about" aria-labelledby="aboutTitle">
-  <h2 id="aboutTitle"><canvas id="aboutIcon" width="20" height="20" aria-hidden="true"></canvas><span data-en="Interests">관심 분야</span></h2>
-  <div class="bio">
-    {% for line in site.data.profile.about %}
-    <p data-en="{{ line.en | escape }}">{{ line.ko | escape }}</p>
-    {% endfor %}
-    <div id="contact" class="contact">
-      <a href="mailto:{{ site.data.profile.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ site.data.profile.email | escape }}</a>
-      <a href="https://github.com/jaysj0226" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
-    </div>
+  <h2 id="aboutTitle"><canvas id="aboutIcon" width="20" height="20" aria-hidden="true"></canvas><span data-en="Contact">연락처</span></h2>
+  <div id="contact" class="contact">
+    <a href="mailto:{{ site.data.profile.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ site.data.profile.email | escape }}</a>
+    <a href="https://github.com/jaysj0226" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
   </div>
 </section>

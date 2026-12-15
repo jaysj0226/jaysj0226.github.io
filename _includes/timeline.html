@@ -1,21 +1,19 @@
 <section id="{{ include.key }}" aria-labelledby="{{ include.key }}Title">
   <h2 id="{{ include.key }}Title"><canvas id="{{ include.key }}Icon" width="20" height="20" aria-hidden="true"></canvas><span data-en="{{ include.heading }}">{{ include.ko }}</span></h2>
+  {% assign earlier = include.entries | where: "earlier", true %}
   <div class="timeline">
     {% for entry in include.entries %}
-    <article>
-      {% if entry.datetime %}
-      <time datetime="{{ entry.datetime | escape }}">{{ entry.date | escape }}</time>
-      {% else %}
-      <div class="date">{{ entry.date | escape }}</div>
-      {% endif %}
-      <h3 data-en="{{ entry.title.en | escape }}">{{ entry.title.ko | escape }}</h3>
-      {% if entry.vision %}<h4 data-en="Language">자연어 처리</h4>{% endif %}
-      <p data-en="{{ entry.description.en | escape }}">{{ entry.description.ko | escape }}</p>
-      {% if entry.vision %}
-      <h4 data-en="Computer vision">컴퓨터 비전</h4>
-      <p data-en="{{ entry.vision.en | escape }}">{{ entry.vision.ko | escape }}</p>
-      {% endif %}
-    </article>
+      {% unless entry.earlier %}{% include timeline-entry.html item=entry %}{% endunless %}
     {% endfor %}
   </div>
+  {% if earlier.size > 0 %}
+  <details class="earlierResearch">
+    <summary data-en="Earlier research">이전 연구</summary>
+    <div class="timeline">
+      {% for entry in earlier %}
+        {% include timeline-entry.html item=entry %}
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
 </section>
