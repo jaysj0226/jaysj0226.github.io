@@ -1,0 +1,45 @@
+.mistChart {
+  --evening: #a34918;
+  margin: 1.25rem 0;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-night] .mistChart { --evening: #ffb679; }
+.mistChart figcaption { color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+.mistCaption { margin-top: 4px; font-size: .84rem; }
+.mistKey { display: flex; gap: 4px 18px; flex-wrap: wrap; margin: 12px 0 22px; }
+.mistKey span { display: flex; align-items: center; gap: 6px; color: var(--blue); font-weight: 600; }
+.mistKey span + span { color: var(--evening); }
+.mistKey span::before { content: ''; width: 22px; border-top: 3px solid; }
+.mistKey span + span::before { border-top-style: dashed; }
+.mistPlot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 10px;
+  padding-right: 1em;
+  font-size: .8rem;
+}
+.mistTicks { display: flex; flex-direction: column; justify-content: space-between; margin: -.5em 0; line-height: 1; text-align: right; }
+.mistPlot svg { width: 100%; height: clamp(140px, 29vw, 190px); overflow: visible; }
+.mistPlot svg * { vector-effect: non-scaling-stroke; fill: none; }
+.mistPlot path { stroke: var(--border); stroke-width: 1; }
+.mistPlot .mistStart { stroke: var(--muted); stroke-dasharray: 2 4; }
+.mistPlot polyline { stroke: var(--blue); stroke-width: 2.5; }
+.mistPlot .mistEvening { stroke: var(--evening); stroke-dasharray: 6 5; }
+.mistMinutes { grid-column: 2; display: grid; grid-template-columns: 1fr 2fr 2fr 2fr 0; }
+.mistMinutes span { justify-self: start; transform: translateX(-50%); white-space: nowrap; }
+.mistLabel { text-align: center; font-size: .8rem; margin: 2px 0 14px; }
+.mistChart table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+.mistChart caption { text-align: left; font-weight: 700; color: var(--ink); }
+.mistChart th, .mistChart td { padding: 4px 3px; border-bottom: 1px solid var(--border); text-align: right; }
+.mistChart th:first-child { text-align: left; }
+.mistChart th:nth-child(2) { color: var(--blue); }
+.mistChart th:nth-child(3) { color: var(--evening); }
+.mistCaveat { margin: 14px 0 8px; }
+.mistChart a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }

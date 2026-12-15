@@ -35,6 +35,8 @@
   color-scheme: dark;
 }
 
+[hidden] { display: none !important; }
+
 body, button {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   color: var(--ink);
@@ -157,7 +159,7 @@ h2 {
 
 h2 canvas { width: 38px; height: 38px; }
 
-.info p, .bio p, .detail p { color: var(--muted); line-height: 1.75; }
+.workIntro, .bio p, .detail > p { color: var(--muted); line-height: 1.75; }
 
 dialog {
   margin: auto;
@@ -220,12 +222,6 @@ dialog .icon {
   text-wrap: pretty;
 }
 
-#education, #projects {
-  margin-top: 64px;
-  border-top: 1px solid var(--border);
-  padding-top: 52px;
-}
-
 @media (max-width: 1120px) {
   .wrap { width: 88%; }
 }
@@ -254,7 +250,7 @@ dialog .icon {
 
   h2 canvas { width: 32px; height: 32px; }
 
-  #education, #projects { padding-top: 39px; margin-top: 40px; }
+
 }
 
 @media (max-width: 370px) {

@@ -1,0 +1,80 @@
+.app-example {
+  container-type: inline-size;
+  margin: 1.4rem 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--paper);
+  line-height: 1.6;
+  font-size: .94rem;
+}
+.app-example figcaption { font-weight: 700; font-size: 1rem; }
+.app-example details { border-top: 1px solid var(--border); }
+.app-example summary {
+  color: var(--blue);
+  font-weight: 650;
+  padding: 11px 0;
+  cursor: pointer;
+}
+.app-example summary:focus-visible { outline: 3px solid #db6b25; outline-offset: 2px; }
+.app-example q, .app-example code {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.app-example details[open] { padding-bottom: 12px; }
+.speak-turn { margin: 16px 0; padding: 0; list-style: none; }
+.speak-turn li { max-width: min(91%, 25rem); width: fit-content; margin-bottom: 10px; }
+.speak-turn small {
+  display: block;
+  margin: 0 4px 4px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.speak-turn span {
+  display: block;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px 16px 16px;
+  letter-spacing: 0;
+}
+.speak-user { margin-left: auto; }
+.speak-user small { text-align: right; }
+.speak-user span { background: var(--tone); border-radius: 16px 3px 16px 16px; }
+.coach-input, .coach-modes {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.coach-input {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+}
+@container (max-width: 20rem) {
+  .coach-input { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.coach-input dd { margin: 1px 0 0; font-size: 1.35rem; color: var(--ink); font-weight: 700; }
+.coach-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 12px;
+  padding: 9px;
+  border-radius: 8px;
+  color: var(--blue);
+  background: var(--tone);
+}
+.coach-score span { font-size: .84rem; }
+.coach-modes > div {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.coach-modes b { display: block; margin-bottom: 5px; }

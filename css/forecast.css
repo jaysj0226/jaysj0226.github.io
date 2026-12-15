@@ -1,0 +1,65 @@
+.forecastSplit {
+  --holdout: #08766a;
+  margin: 1.25rem 0;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+  font-size: .9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-night] .forecastSplit { --holdout: #79e3c9; }
+.forecastSplit figcaption { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.forecastKey { display: flex; flex-wrap: wrap; gap: 3px 20px; margin: 10px 0 20px; }
+.forecastKey span { font-weight: 600; font-size: .84rem; color: var(--blue); }
+.forecastKey span + span { color: var(--holdout); }
+.forecastKey span::before {
+  display: inline-block;
+  content: '';
+  width: 12px;
+  height: 3px;
+  background: currentColor;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.forecastKey span + span::before {
+  height: 10px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  border-left: 2px dashed;
+}
+.forecastGraph {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 10px;
+  font-size: .81rem;
+}
+.forecastGraph div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: -.5em 0;
+  line-height: 1;
+}
+.forecastGraph div:last-child { grid-column: 2; display: flex; justify-content: space-around; }
+.forecastGraph svg { width: 100%; height: clamp(125px, 28vw, 185px); overflow: visible; }
+.forecastGraph svg * { vector-effect: non-scaling-stroke; }
+.forecastGraph rect { fill: var(--holdout); fill-opacity: .14; stroke: none; }
+.forecastGraph path { stroke: var(--border); stroke-width: 1; }
+.forecastGraph .forecastCut { stroke: var(--holdout); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.forecastGraph polyline { stroke: var(--blue); stroke-width: 2.5; }
+.forecastNote { margin-top: 12px; }
+.forecastSplit details { margin-top: 10px; }
+.forecastSplit summary, .forecastSplit a { color: var(--blue); font-weight: 600; cursor: pointer; }
+.forecastSplit summary { padding: 5px 0; }
+.forecastSplit summary:focus-visible { outline: 3px solid #db6b25; outline-offset: 3px; }
+.forecastSplit a { text-decoration: underline; text-underline-offset: 3px; }
+.forecastSplit table { margin: 10px 0; width: 100%; font-size: .85rem; border-collapse: collapse; }
+.forecastSplit th, .forecastSplit td { text-align: right; padding: 3px; border-bottom: 1px solid var(--border); }
+.forecastSplit th:first-child { text-align: left; }
+.forecastSplit tbody tr:nth-child(n+7) td:last-child {
+  background: color-mix(in srgb, var(--holdout) 14%, transparent);
+  color: var(--holdout);
+  font-weight: 700;
+}
